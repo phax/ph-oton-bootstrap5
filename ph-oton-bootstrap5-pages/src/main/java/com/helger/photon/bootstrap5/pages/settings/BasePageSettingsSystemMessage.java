@@ -26,6 +26,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.EChange;
+import com.helger.base.string.StringHelper;
 import com.helger.datetime.format.PDTToString;
 import com.helger.html.hc.html.IHCElementWithChildren;
 import com.helger.html.hc.html.forms.HCHiddenField;
@@ -62,6 +63,8 @@ public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionCo
     LABEL_MESSAGE ("Nachricht", "Message"),
     SAVE_SUCCESS ("Die neue Systemnachricht wurde erfolgreich gespeichert",
                   "The new system message was saved successfully."),
+    RESET_SUCCESS ("Die Systemnachricht wurde erfolgreich zurückgesetzt", "The system message was reset successfully."),
+    BUTTON_RESET ("Systemnachricht zurücksetzen", "Reset system message"),
     LAST_UPDATE ("Letzte Aktualisierung: {0}", "Last update: {0}"),
     CURRENT_MESSAGE_TYPE ("Aktuelle Systemnachricht vom Typ ''{0}''", "Current system message of type ''{0}''"),
     NO_SYSTEM_MESSAGE ("Keine Systemnachricht gesetzt.", "No system message present.");
@@ -140,7 +143,8 @@ public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionCo
           final EChange eChange = aSystemMsgMgr.setSystemMessage (eNewMessageType, sNewMessage);
           if (eChange.isChanged ())
           {
-            aWPEC.postRedirectGetInternal (success (EText.SAVE_SUCCESS.getDisplayText (aDisplayLocale)));
+            final EText eText = StringHelper.isEmpty (sNewMessage) ? EText.RESET_SUCCESS : EText.SAVE_SUCCESS;
+            aWPEC.postRedirectGetInternal (success (eText.getDisplayText (aDisplayLocale)));
           }
         }
       }
@@ -203,9 +207,26 @@ public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionCo
       }
 
       aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT));
+      if (aSystemMsgData.hasMessage ())
+      {
+        // Required for the reset button, which saves an empty message
+        aForm.addChild (new HCHiddenField (FIELD_SEVERITY, aSystemMsgData.getMessageType ().getID ()));
+        aForm.addChild (new HCHiddenField (FIELD_MESSAGE, ""));
+        aForm.addChild (getCSRFHandler ().createCSRFNonceField ());
+      }
 
       final BootstrapButtonToolbar aToolbar = aForm.addAndReturnChild (new BootstrapButtonToolbar (aWPEC));
       aToolbar.addSubmitButton (EPhotonCoreText.BUTTON_EDIT.getDisplayText (aDisplayLocale), EDefaultIcon.EDIT);
+      if (aSystemMsgData.hasMessage ())
+      {
+        // Only this button sends the sub action, so the form behaves like "edit" + "save" with an empty
+        // message
+        aToolbar.addAndReturnSubmitButton (EText.BUTTON_RESET.getDisplayText (aDisplayLocale),
+                                           null,
+                                           EDefaultIcon.DELETE)
+                .setName (CPageParam.PARAM_SUBACTION)
+                .setValue (CPageParam.ACTION_SAVE);
+      }
     }
   }
 }
