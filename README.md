@@ -102,6 +102,10 @@ v1.1.0 - work in progress
 * Requires ph-oton 10.10.0
 * The user details page of `BasePageSecurityUserManagement` now shows the user's settings from the new `IUserSettingsManager` (read-only).
   See [ph-oton#62](https://github.com/phax/ph-oton/issues/62)
+* Added the new class `BootstrapCollapsibleBox`, an alert box whose body is collapsed and expanded by clicking on its header, with a chevron that shows the state.
+* Added the new class `BootstrapWebPageHelpRenderer`, that shows the help of a page (ph-oton 10.10.0) in a `BootstrapCollapsibleBox`.
+  A predicate decides whether the box is initially expanded.
+* `BasePageSettingsSystemMessage` now has a "Reset system message" button that removes the current system message with a single click
 
 v1.0.4 - 2026-11-18
 * The servlets registered by `PhotonStubServletInitializer` can now be disabled individually via the servlet context init parameter `ph-oton.stub.disabled-servlets` (comma separated servlet names, see the new `SERVLET_NAME_*` constants)

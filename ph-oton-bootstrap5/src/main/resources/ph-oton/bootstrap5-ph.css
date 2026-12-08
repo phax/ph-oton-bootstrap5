@@ -26,3 +26,30 @@
    --bs-breadcrumb-padding-x: 1rem;
    --bs-breadcrumb-padding-y: 0.75rem;
  }
+
+ /* BootstrapCollapsibleBox: header toggle with a chevron, rotated if collapsed */
+ .ph-collapsible-box-toggle,
+ .ph-collapsible-box-toggle:hover,
+ .ph-collapsible-box-toggle:focus {
+   color: inherit;
+   font-weight: bold;
+   text-decoration: none;
+ }
+
+ .ph-collapsible-box-chevron {
+   transition: transform 0.2s ease-in-out;
+ }
+
+ .ph-collapsible-box-toggle.collapsed .ph-collapsible-box-chevron {
+   transform: rotate(-90deg);
+ }
+
+ .ph-collapsible-box-chevron-default::before {
+   content: "";
+   display: inline-block;
+   width: 0.5em;
+   height: 0.5em;
+   border-right: 0.15em solid currentColor;
+   border-bottom: 0.15em solid currentColor;
+   transform: translateY(-25%) rotate(45deg);
+ }
