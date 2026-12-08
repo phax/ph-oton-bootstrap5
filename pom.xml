@@ -27,7 +27,7 @@
   </parent>
   <groupId>com.helger.photon</groupId>
   <artifactId>ph-oton-bootstrap5-parent-pom</artifactId>
-  <version>1.0.5-SNAPSHOT</version>
+  <version>1.1.0-SNAPSHOT</version>
   <packaging>pom</packaging>
   <name>ph-oton-bootstrap5</name>
   <description>Base POM to build the ph-oton Bootstrap5 binding</description>
@@ -106,7 +106,7 @@
       <dependency>
         <groupId>com.helger.photon</groupId>
         <artifactId>ph-oton-bom</artifactId>
-        <version>10.9.0</version>
+        <version>10.10.0-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

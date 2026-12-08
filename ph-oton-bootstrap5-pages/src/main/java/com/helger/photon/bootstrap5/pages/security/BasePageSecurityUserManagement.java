@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.pages.security;
 
+import java.util.Comparator;
 import java.util.Locale;
 import java.util.Map;
 
@@ -34,6 +35,7 @@ import com.helger.collection.CollectionHelper;
 import com.helger.collection.commons.ICommonsCollection;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.collection.commons.ICommonsMap;
+import com.helger.collection.commons.ICommonsOrderedMap;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.collection.helper.CollectionHelperExt;
 import com.helger.datetime.format.PDTToString;
@@ -74,6 +76,7 @@ import com.helger.photon.security.user.IUser;
 import com.helger.photon.security.user.IUserManager;
 import com.helger.photon.security.usergroup.IUserGroup;
 import com.helger.photon.security.usergroup.IUserGroupManager;
+import com.helger.photon.security.usersettings.IUserSettingsManager;
 import com.helger.photon.security.util.SecurityHelper;
 import com.helger.photon.uicore.css.CPageParam;
 import com.helger.photon.uicore.html.formlabel.ELabelType;
@@ -138,6 +141,7 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
     LABEL_ROLES_0 ("Rollen", "Roles"),
     LABEL_ROLES_N ("Rollen ({0})", "Roles ({0})"),
     LABEL_ATTRIBUTES ("Attribute", "Attributes"),
+    LABEL_USER_SETTINGS ("Benutzereinstellungen", "User settings"),
     ERROR_LOGINNAME_REQUIRED ("Es muss ein Benutzername angegeben werden!", "A user name must be specified!"),
     ERROR_LOGINNAME_TOO_LONG ("Die Länge des Benutzername ({0}) darf {1} Zeichen nicht übersteigen!",
                               "The user name length ({0}) must not exceed {1} characters!"),
@@ -456,6 +460,7 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
     final HCNodeList aNodeList = aWPEC.getNodeList ();
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
     final IUserGroupManager aUserGroupMgr = PhotonSecurityManager.getUserGroupMgr ();
+    final IUserSettingsManager aUserSettingsMgr = PhotonSecurityManager.getUserSettingsMgr ();
 
     aNodeList.addChild (getUIHandler ().createActionHeader (EText.HEADER_DETAILS.getDisplayTextWithArgs (aDisplayLocale,
                                                                                                          SecurityHelper.getUserDisplayName (aSelectedObject,
@@ -569,6 +574,21 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
       if (aAttrTable.hasBodyRows ())
         aViewForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.LABEL_ATTRIBUTES.getDisplayText (aDisplayLocale))
                                                          .setCtrl (aAttrTable));
+    }
+
+    // user settings (read-only)
+    final ICommonsOrderedMap <String, String> aUserSettings = aUserSettingsMgr.getAllUserSettings (aSelectedObject.getID ());
+    if (aUserSettings.isNotEmpty ())
+    {
+      final BootstrapTable aSettingsTable = new BootstrapTable (new HCCol (170), HCCol.star ());
+      aSettingsTable.addHeaderRow ()
+                    .addCells (EText.HEADER_NAME.getDisplayText (aDisplayLocale),
+                               EText.HEADER_VALUE.getDisplayText (aDisplayLocale));
+      for (final Map.Entry <String, String> aEntry : aUserSettings.getSortedByKey (Comparator.naturalOrder ())
+                                                                  .entrySet ())
+        aSettingsTable.addBodyRow ().addCells (aEntry.getKey (), aEntry.getValue ());
+      aViewForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.LABEL_USER_SETTINGS.getDisplayText (aDisplayLocale))
+                                                       .setCtrl (aSettingsTable));
     }
 
     // Callback

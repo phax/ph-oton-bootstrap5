@@ -98,6 +98,11 @@ Licensed under the Apache License, Version 2.0.
 
 ## News and Noteworthy
 
+v1.1.0 - work in progress
+* Requires ph-oton 10.10.0
+* The user details page of `BasePageSecurityUserManagement` now shows the user's settings from the new `IUserSettingsManager` (read-only).
+  See [ph-oton#62](https://github.com/phax/ph-oton/issues/62)
+
 v1.0.4 - 2026-11-18
 * The servlets registered by `PhotonStubServletInitializer` can now be disabled individually via the servlet context init parameter `ph-oton.stub.disabled-servlets` (comma separated servlet names, see the new `SERVLET_NAME_*` constants)
 
