@@ -98,7 +98,7 @@ Licensed under the Apache License, Version 2.0.
 
 ## News and Noteworthy
 
-v1.1.0 - work in progress
+v1.0.5 - 2026-12-09
 * Requires ph-oton 10.10.0
 * The user details page of `BasePageSecurityUserManagement` now shows the user's settings from the new `IUserSettingsManager` (read-only).
   See [ph-oton#62](https://github.com/phax/ph-oton/issues/62)
@@ -151,7 +151,8 @@ v0.9.5 - 2026-09-23
     Added the new text constants `BasePageAppInfoScheduler.EText.MSG_FIRE_TIME`, `MSG_SCHEDULED_FIRE_TIME`, `MSG_RUNNING_FOR`, `MSG_REFIRE_COUNT`, `MSG_RECOVERING` and `MSG_FIRE_INSTANCE_ID`
   * shows a "Refresh" button on top of the page, as the other pages do
   * shows "none" instead of "null" for date times that are not set (e.g. the previous fire time of a trigger that never fired)
-  * shows a badge next to every date time, stating the distance to "now" (e.g. "in 27 seconds" or "2 seconds ago"). The badge is green if the date time is on the expected side of "now" - start time, previous fire time, fire time and scheduled fire time are expected to be in the past, end time and next fire time in the future - and red otherwise.
+  * shows a badge next to every date time, stating the distance to "now" (e.g. "in 27 seconds" or "2 seconds ago").
+    The badge is green if the date time is on the expected side of "now" - start time, previous fire time, fire time and scheduled fire time are expected to be in the past, end time and next fire time in the future - and red otherwise.
     Added the new text constants `BasePageAppInfoScheduler.EText.MSG_TIME_IN` and `MSG_TIME_AGO`; `BasePageAppInfoScheduler.EText` now implements `IHasDisplayTextWithArgs` instead of `IHasDisplayText`
 * `BasePageAppInfoScheduler` now shows a set of diagnostic details that help to answer the question why a job did not run:
   * The state of every trigger (`IScheduler.getTriggerState`) as a badge - only `NORMAL` is green, `ERROR` is red, `PAUSED` and `BLOCKED` are yellow
@@ -168,7 +169,9 @@ v0.9.5 - 2026-09-23
   `IScheduler.isStarted ()` is implemented as "was ever started" by `StdScheduler` and therefore returns `true` in standby mode as well - the start date is now used to tell the two apart, matching `ESchedulerState.NOT_STARTED` of ph-schedule 6.2.0
 * `BasePageAppInfoLongRunningJobs` now shows the duration a currently running job is already running - in the "Duration" column of the list and as the new "Duration so far" entry of the detail view.
   Added the new text constant `BasePageAppInfoLongRunningJobs.EText.MSG_DURATION_SO_FAR`
-* The demo application now additionally schedules the new job `DemoDelayedJob` that runs exactly once, 10 minutes after application startup. In contrast to `DemoLongRunningJob` it is a plain scope aware job and not a long running one, so it only shows up on the "Scheduler" page. Until it fires, its trigger start time lies in the future and is therefore marked with a red badge
+* The demo application now additionally schedules the new job `DemoDelayedJob` that runs exactly once, 10 minutes after application startup.
+  In contrast to `DemoLongRunningJob` it is a plain scope aware job and not a long running one, so it only shows up on the "Scheduler" page.
+  Until it fires, its trigger start time lies in the future and is therefore marked with a red badge
 * The demo application now schedules the new dummy job `DemoLongRunningJob` that starts immediately, logs a message, sleeps for 10 seconds and repeats every 30 seconds, so that both "Long running jobs" and "Scheduler" show a currently running job
 
 v0.9.4 - 2026-09-04
@@ -176,10 +179,12 @@ v0.9.4 - 2026-09-04
 
 v0.9.3 - 2026-08-30
 * Requires at least ph-oton 10.4.0
-* Added the new page `BasePageAppInfoLongRunningJobs` that shows the currently running long running jobs as well as the results of all previously finished ones, and that allows to delete single results or all of them. The list and the detail view also show the job type introduced in ph-oton 10.4.0.
+* Added the new page `BasePageAppInfoLongRunningJobs` that shows the currently running long running jobs as well as the results of all previously finished ones, and that allows to delete single results or all of them.
+  The list and the detail view also show the job type introduced in ph-oton 10.4.0.
   It is registered as `BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_LONG_RUNNING_JOBS` below "Administration / Application Information".
   Added the new overload `BootstrapPagesMenuConfigurator.addAppInfoItems (IMenuTree, IMenuItem, IMenuObjectFilter, GoMappingManager, WebSiteResourceBundleManager, LongRunningJobManager, ILongRunningJobResultManager)`.
-  The 3 argument version of `addAppInfoItems` adds the new page using the managers of `PhotonBasicManager`. The existing 5 argument version does not add the new page, so that its behaviour is unchanged.
+  The 3 argument version of `addAppInfoItems` adds the new page using the managers of `PhotonBasicManager`.
+  The existing 5 argument version does not add the new page, so that its behaviour is unchanged.
 
 v0.9.2 - 2026-08-20
 * Added new class `BootstrapFormSettings` that centrally manages the default grid specifications of `BootstrapForm` and `BootstrapViewForm`.
@@ -207,7 +212,8 @@ v0.9.0 - 2026-08-19
 * Horizontal form labels now use the `col-form-label` class for correct alignment
 * Added new components: `BootstrapOffcanvas`, `BootstrapFormFloating` (floating labels) and `BootstrapValidFeedback`
 * Added the missing `EXPAND_XXL` entry to `EBootstrapNavbarExpandType`
-* Updated Tempus Dominus from v6.9.4 to v6.10.4 (keyboard navigation and ARIA improvements). The shipped files are unmodified upstream copies - the ph-oton specific integration is documented in `ph-oton-bootstrap5-uictrls/src/main/resources/external/tempusdominus/README.md`
+* Updated Tempus Dominus from v6.9.4 to v6.10.4 (keyboard navigation and ARIA improvements).
+  The shipped files are unmodified upstream copies - the ph-oton specific integration is documented in `ph-oton-bootstrap5-uictrls/src/main/resources/external/tempusdominus/README.md`
 * Added `BootstrapDateTimePicker.setKeyboardNavigation (...)` for the new Tempus Dominus `display.keyboardNavigation` option
 * Added `EBootstrap5DateTimePickerTexts.TOGGLE_ARIA_LABEL` and fill the new Tempus Dominus `localization.toggleAriaLabel` key with it
 * Added the demo page "Misc Controls" that shows all controls without a dedicated demo page (modal, offcanvas, tooltip, collapse, floating labels, validation feedback, cards, collapsible cards, alerts, badges, breadcrumb, list group, dropdown, tabs, tree view, file upload, Select2 and Prism)
