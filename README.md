@@ -98,6 +98,10 @@ Licensed under the Apache License, Version 2.0.
 
 ## News and Noteworthy
 
+v1.0.6 - work in progress
+* Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs. The preview is rendered on the server via a POST to a configurable URL, without storing the text
+* `BasePageSettingsSystemMessage` now uses `BootstrapMarkdownEditor`, so the edited system message can be previewed with the selected type and the configured formatter before saving
+
 v1.0.5 - 2026-12-09
 * Requires ph-oton 10.10.0
 * The user details page of `BasePageSecurityUserManagement` now shows the user's settings from the new `IUserSettingsManager` (read-only).

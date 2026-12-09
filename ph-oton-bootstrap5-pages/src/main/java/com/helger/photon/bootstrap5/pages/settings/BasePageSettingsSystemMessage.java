@@ -31,12 +31,14 @@ import com.helger.datetime.format.PDTToString;
 import com.helger.html.hc.html.IHCElementWithChildren;
 import com.helger.html.hc.html.forms.HCHiddenField;
 import com.helger.html.hc.impl.HCNodeList;
+import com.helger.photon.ajax.decl.AjaxFunctionDeclaration;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.ext.BootstrapSystemMessage;
 import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.grid.BootstrapGridSpec;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.uictrls.markdown.BootstrapMarkdownEditor;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.mgrs.PhotonBasicManager;
@@ -85,6 +87,16 @@ public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionCo
 
   private static final String FIELD_SEVERITY = "msgtype";
   private static final String FIELD_MESSAGE = "msg";
+
+  /**
+   * Render the preview of the system message currently being edited, without storing it.
+   */
+  private static final AjaxFunctionDeclaration AJAX_PREVIEW = addAjax ((aRequestScope, aAjaxResponse) -> {
+    final ESystemMessageType eMessageType = ESystemMessageType.getFromIDOrDefault (aRequestScope.params ()
+                                                                                                .getAsString (FIELD_SEVERITY));
+    final String sMessage = aRequestScope.params ().getAsString (FIELD_MESSAGE);
+    aAjaxResponse.htmlSimple (BootstrapSystemMessage.create (eMessageType, sMessage)).disableCaching ();
+  });
 
   public BasePageSettingsSystemMessage (@NonNull @Nonempty final String sID)
   {
@@ -162,8 +174,10 @@ public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionCo
                                                                                                                               .getID ()),
                                                                                               aDisplayLocale)));
         aForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.LABEL_MESSAGE.getDisplayText (aDisplayLocale))
-                                                     .setCtrl (new HCTextAreaAutosize (new RequestField (FIELD_MESSAGE,
-                                                                                                         aSystemMsgData.getMessage ()))));
+                                                     .setCtrl (new BootstrapMarkdownEditor (new HCTextAreaAutosize (new RequestField (FIELD_MESSAGE,
+                                                                                                                                      aSystemMsgData.getMessage ())),
+                                                                                            AJAX_PREVIEW.getInvocationURL (aWPEC.getRequestScope ()),
+                                                                                            aDisplayLocale)));
         aForm.addChild (div (BootstrapSystemMessage.getDefaultFormatter ().getDisplayText (aDisplayLocale)));
         aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_EDIT));
         aForm.addChild (new HCHiddenField (CPageParam.PARAM_SUBACTION, CPageParam.ACTION_SAVE));

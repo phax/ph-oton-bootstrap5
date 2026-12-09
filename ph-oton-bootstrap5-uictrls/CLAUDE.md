@@ -28,6 +28,10 @@ Version 6 is a full rewrite of the version 4 widget used by ph-oton-bootstrap4; 
 * `Bootstrap5DateTimePickerSpecialNodeListModifier` merges the init code of all pickers on a page that share the same options, so that initialization JS is emitted once instead of per control.
 * Tempus Dominus rejects unknown option keys with a `TdError` at runtime, so the option object built in `getJSOptions ()` must match the shipped version's schema exactly.
 
+## Markdown editor
+
+`BootstrapMarkdownEditor` (package `markdown`) wraps a text area in "Write"/"Preview" tabs. The JS is our own `ph-oton/bootstrap-markdown-editor.js` (`EBootstrapUICtrlsJSPathProvider.MARKDOWN_EDITOR`); all wiring is passed via `data-ph-md-*` attributes on the root `div`. On `shown.bs.tab` it POSTs all string values of the enclosing form (urlencoded) to the preview URL and puts the returned HTML fragment into the preview pane — the server side is usually an AJAX function answering with `PhotonUnifiedResponse.htmlSimple (...)` (see `BasePageSettingsSystemMessage.AJAX_PREVIEW`). The tab structure, including the text area, is built in the constructor, not in `onFinalizeNodeState`, because `BootstrapFormGroup` looks up the contained controls (for `form-control` and the label's `for`) before the editor is finalised.
+
 ## Third-party registration
 
 Every vendored library here (Tempus Dominus, Popper, Quercus TreeView) must appear in `ThirdPartyModuleProvider_ph_oton_bootstrap5_uictrls` with its license and version, and needs a committed `.min` file — see the root `CLAUDE.md` resource chain.
