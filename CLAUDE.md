@@ -12,6 +12,8 @@ Modules, in dependency order — each depends on the previous one:
 
 `ph-oton-bootstrap5-bom` is the Bill of Materials for the published modules. It uses `com.helger:parent-pom` as its parent (not this project's parent POM), so its `<version>` must be kept in sync manually; a new published module must be added to its `<dependencyManagement>`.
 
+The library version is available at runtime via `com.helger.photon.bootstrap5.CPhotonBootstrap5Version.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via ph-commons `BuildVersionInfo` from `ph-oton-bootstrap5/src/main/resources/ph-oton-bootstrap5-version.properties`, which Maven filters; that module's POM filters `*.properties` resources only.
+
 ## Build and test
 
 * Build one module plus what it needs: `mvn -pl ph-oton-bootstrap5-uictrls -am install`
