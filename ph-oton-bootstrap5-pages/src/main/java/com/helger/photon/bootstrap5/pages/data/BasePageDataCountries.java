@@ -33,6 +33,7 @@ import com.helger.masterdata.locale.ContinentHelper;
 import com.helger.masterdata.locale.EContinent;
 import com.helger.photon.app.html.PhotonCSS;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.uicore.page.EWebPageText;
 import com.helger.photon.uicore.page.IWebPageExecutionContext;
@@ -99,6 +100,14 @@ public class BasePageDataCountries <WPECTYPE extends IWebPageExecutionContext> e
                                 @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_DATA_COUNTRIES;
   }
 
   @Override

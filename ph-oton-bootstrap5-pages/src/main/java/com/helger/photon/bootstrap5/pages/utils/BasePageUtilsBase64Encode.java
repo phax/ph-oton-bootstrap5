@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.charset.EUnicodeBOM;
 import com.helger.base.codec.base64.Base64;
@@ -42,6 +43,7 @@ import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapFormHelper;
 import com.helger.photon.bootstrap5.nav.BootstrapTabBox;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.ext.BootstrapFileUpload;
 import com.helger.photon.core.form.FormErrorList;
 import com.helger.photon.core.form.RequestField;
@@ -52,7 +54,10 @@ import com.helger.photon.uicore.page.EWebPageText;
 import com.helger.photon.uicore.page.IWebPageExecutionContext;
 import com.helger.servlet.response.EContentDispositionType;
 import com.helger.text.IMultilingualText;
+import com.helger.text.display.IHasDisplayTextWithArgs;
 import com.helger.text.locale.LocaleFormatter;
+import com.helger.text.resolve.DefaultTextResolver;
+import com.helger.text.util.TextHelper;
 import com.helger.web.fileupload.IFileItem;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
@@ -68,6 +73,40 @@ import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
 public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContext> extends
                                        AbstractBootstrapWebPage <WPECTYPE>
 {
+  @Translatable
+  protected enum EText implements IHasDisplayTextWithArgs
+  {
+    ERR_NO_FILE ("Es wurde keine Datei ausgewählt", "No file was selected"),
+    ERR_NO_TEXT ("Es wurde kein Text zum Kodieren angegeben", "No text to encode was provided"),
+    MSG_BOM ("Die ausgewählte Datei enthält ein BOM: {0}", "The selected file contains a BOM: {0}"),
+    MSG_FILE_ENCODED ("Die Datei ''{0}'' wurde von {1} Bytes in {2} Zeichen (={3}) kodiert!",
+                      "File ''{0}'' was encoded from {1} bytes to {2} characters (={3})!"),
+    MSG_TEXT_ENCODED ("Der hochgeladene Text wurde von {0} Bytes in {1} Zeichen (={2}) kodiert!",
+                      "Uploaded text was encoded from {0} bytes to {1} characters (={2})!"),
+    MSG_DOWNLOAD ("Kodierte Ergebnisdatei herunterladen", "Download encoded result file"),
+    MSG_FILE ("Zu kodierende Datei", "File to encode"),
+    MSG_NO_FILE_SELECTED ("Keine Datei ausgewählt", "No file selected"),
+    MSG_SHOW_AS_STRING ("Ergebnis als String anzeigen?", "Show result as String?"),
+    MSG_BUTTON_ENCODE ("Base64-kodierte Version erstellen", "Create Base64 encoded version"),
+    MSG_TAB_FILE ("Datei hochladen", "Upload file"),
+    MSG_TEXT ("Zu kodierender Text", "Text to encode"),
+    MSG_TEXT_PLACEHOLDER ("Text, der Base64-kodiert werden soll", "Text to be Base64 encoded"),
+    MSG_TAB_TEXT ("Text zum Kodieren eingeben", "Edit text to encode");
+
+    private final IMultilingualText m_aTP;
+
+    EText (@NonNull final String sDE, @NonNull final String sEN)
+    {
+      m_aTP = TextHelper.create_DE_EN (sDE, sEN);
+    }
+
+    @Nullable
+    public String getDisplayText (@NonNull final Locale aContentLocale)
+    {
+      return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);
+    }
+  }
+
   public static class Encoded extends AbstractSessionWebSingleton
   {
     private String m_sData;
@@ -143,6 +182,14 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_UTILS_BASE64_ENCODE;
+  }
+
+  @Override
   public void fillContent (@NonNull final WPECTYPE aWPEC)
   {
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
@@ -164,14 +211,14 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
       if (bFileSelected)
       {
         if (aFile == null || StringHelper.isEmpty (aFile.getNameSecure ()))
-          aFormErrors.addFieldError (FIELD_FILE, "No file was selected");
+          aFormErrors.addFieldError (FIELD_FILE, EText.ERR_NO_FILE.getDisplayText (aDisplayLocale));
         else
           aBytesToEncode = aFile.directGet ();
       }
       else
       {
         if (StringHelper.isEmpty (sText))
-          aFormErrors.addFieldError (FIELD_TEXT, "No text to encode was provided");
+          aFormErrors.addFieldError (FIELD_TEXT, EText.ERR_NO_TEXT.getDisplayText (aDisplayLocale));
         else
           aBytesToEncode = sText.getBytes (StandardCharsets.UTF_8);
       }
@@ -182,7 +229,7 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
         final int nLen = aBytesToEncode.length;
         final EUnicodeBOM eBOM = EUnicodeBOM.getFromBytesOrNull (aBytesToEncode);
         if (eBOM != null)
-          aNodeList.addChild (warn ("The selected file contains a BOM: " + eBOM.name ()));
+          aNodeList.addChild (warn (EText.MSG_BOM.getDisplayTextWithArgs (aDisplayLocale, eBOM.name ())));
 
         String sEncoded;
         try
@@ -193,17 +240,21 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
         {
           sEncoded = "";
         }
-        aNodeList.addChild (success ((aFile != null ? "File '" + aFile.getNameSecure () + "'" : "Uploaded text") +
-                                     " was encoded from " +
-                                     aBytesToEncode.length +
-                                     " bytes to " +
-                                     sEncoded.length () +
-                                     " characters (=" +
-                                     LocaleFormatter.getFormattedPercent ((double) sEncoded.length () /
-                                                                          aBytesToEncode.length,
-                                                                          2,
-                                                                          aDisplayLocale) +
-                                     ")!"));
+        final Integer aBytesCount = Integer.valueOf (aBytesToEncode.length);
+        final Integer aCharCount = Integer.valueOf (sEncoded.length ());
+        final String sPercent = LocaleFormatter.getFormattedPercent ((double) sEncoded.length () /
+                                                                     aBytesToEncode.length,
+                                                                     2,
+                                                                     aDisplayLocale);
+        aNodeList.addChild (success (aFile != null ? EText.MSG_FILE_ENCODED.getDisplayTextWithArgs (aDisplayLocale,
+                                                                                                    aFile.getNameSecure (),
+                                                                                                    aBytesCount,
+                                                                                                    aCharCount,
+                                                                                                    sPercent)
+                                                   : EText.MSG_TEXT_ENCODED.getDisplayTextWithArgs (aDisplayLocale,
+                                                                                                    aBytesCount,
+                                                                                                    aCharCount,
+                                                                                                    sPercent)));
 
         if (bShowAsString)
         {
@@ -226,7 +277,7 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
           Encoded.getInstance ().setData (sEncoded);
 
           // Print download link
-          aNodeList.addChild (success (a (AJAX_GET_ENCODED.getInvocationURL (aRequestScope)).addChild ("Download encoded result file")));
+          aNodeList.addChild (success (a (AJAX_GET_ENCODED.getInvocationURL (aRequestScope)).addChild (EText.MSG_DOWNLOAD.getDisplayText (aDisplayLocale))));
         }
       }
     }
@@ -241,39 +292,39 @@ public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContex
       aForm.setEncTypeFileUpload ();
       aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_PERFORM));
       aForm.addChild (new HCHiddenField (PARAM_TAB, FIELD_FILE));
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("File to encode")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_FILE.getDisplayText (aDisplayLocale))
                                                    .setCtrl (new BootstrapFileUpload (FIELD_FILE, aDisplayLocale)
-                                                                                                                 .setCustomPlaceholder ("No file selected"))
+                                                                                                                 .setCustomPlaceholder (EText.MSG_NO_FILE_SELECTED.getDisplayText (aDisplayLocale)))
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_FILE)));
 
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Show result as String?")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.MSG_SHOW_AS_STRING.getDisplayText (aDisplayLocale))
                                                    .setCtrl (new HCCheckBox (new RequestFieldBoolean (FIELD_SHOW_AS_STRING,
                                                                                                       DEFAULT_SHOW_AS_STRING)))
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_SHOW_AS_STRING)));
 
-      aForm.addChild (new BootstrapSubmitButton ().addChild ("Create Base64 encoded version")
+      aForm.addChild (new BootstrapSubmitButton ().addChild (EText.MSG_BUTTON_ENCODE.getDisplayText (aDisplayLocale))
                                                   .setIcon (EDefaultIcon.YES));
-      aTabBox.addTab ("file", "Upload file", aForm, bFileSelected);
+      aTabBox.addTab ("file", EText.MSG_TAB_FILE.getDisplayText (aDisplayLocale), aForm, bFileSelected);
     }
 
     {
       final BootstrapForm aForm = getUIHandler ().createFormSelf (aWPEC);
       aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_PERFORM));
       aForm.addChild (new HCHiddenField (PARAM_TAB, FIELD_TEXT));
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("Text to encode")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_TEXT.getDisplayText (aDisplayLocale))
                                                    .setCtrl (new HCTextArea (new RequestField (FIELD_TEXT)).setRows (10)
                                                                                                            .addClass (CBootstrapCSS.FONT_MONOSPACE)
-                                                                                                           .setPlaceholder ("Text to be Base64 encoded"))
+                                                                                                           .setPlaceholder (EText.MSG_TEXT_PLACEHOLDER.getDisplayText (aDisplayLocale)))
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_TEXT)));
 
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Show result as String?")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.MSG_SHOW_AS_STRING.getDisplayText (aDisplayLocale))
                                                    .setCtrl (new HCCheckBox (new RequestFieldBoolean (FIELD_SHOW_AS_STRING,
                                                                                                       DEFAULT_SHOW_AS_STRING)))
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_SHOW_AS_STRING)));
 
-      aForm.addChild (new BootstrapSubmitButton ().addChild ("Create Base64 encoded version")
+      aForm.addChild (new BootstrapSubmitButton ().addChild (EText.MSG_BUTTON_ENCODE.getDisplayText (aDisplayLocale))
                                                   .setIcon (EDefaultIcon.YES));
-      aTabBox.addTab ("text", "Edit text to encode", aForm, !bFileSelected);
+      aTabBox.addTab ("text", EText.MSG_TAB_TEXT.getDisplayText (aDisplayLocale), aForm, !bFileSelected);
     }
   }
 }

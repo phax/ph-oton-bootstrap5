@@ -32,6 +32,7 @@ import com.helger.html.hc.html.tabular.HCCol;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.bootstrap5.nav.BootstrapTabBox;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.uicore.page.EWebPageText;
@@ -107,6 +108,14 @@ public class BasePageSysInfoRequest <WPECTYPE extends IWebPageExecutionContext> 
                                  @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SYSINFO_REQUEST;
   }
 
   @Override

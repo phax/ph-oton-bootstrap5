@@ -21,6 +21,10 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.html.hc.IHCNode;
+import com.helger.html.jquery.JQueryAjaxBuilder;
+import com.helger.html.jscode.JSAnonymousFunction;
+import com.helger.html.jscode.html.JSHtml;
+import com.helger.http.EHttpMethod;
 import com.helger.html.hc.html.IHCElement;
 import com.helger.html.hc.html.grouping.HCDiv;
 import com.helger.html.hc.html.textlevel.HCSpan;
@@ -30,8 +34,12 @@ import com.helger.photon.app.url.LinkHelper;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.breadcrumb.BootstrapBreadcrumb;
 import com.helger.photon.bootstrap5.breadcrumb.BootstrapBreadcrumbProvider;
+import com.helger.photon.bootstrap5.button.BootstrapButton;
+import com.helger.photon.bootstrap5.button.EBootstrapButtonType;
+import com.helger.photon.bootstrap5.demo.ajax.CAjax;
 import com.helger.photon.bootstrap5.demo.app.CApp;
 import com.helger.photon.bootstrap5.demo.app.ui.AppCommonUI;
+import com.helger.photon.bootstrap5.demo.app.ui.AppHelpUI;
 import com.helger.photon.bootstrap5.grid.BootstrapCol;
 import com.helger.photon.bootstrap5.grid.BootstrapGridSpec;
 import com.helger.photon.bootstrap5.grid.BootstrapRow;
@@ -47,6 +55,7 @@ import com.helger.photon.core.html.CLayout;
 import com.helger.photon.core.servlet.LogoutServlet;
 import com.helger.photon.security.user.IUser;
 import com.helger.photon.security.util.SecurityHelper;
+import com.helger.photon.uicore.icon.EDefaultIcon;
 import com.helger.url.ISimpleURL;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
@@ -73,6 +82,25 @@ public final class AppRendererSecure
                                                                .addChild (CApp.getApplicationTitle ()))
                                        .addChild (new HCSpan ().addClass (AppCommonUI.CSS_CLASS_LOGO2)
                                                                .addChild (" Administration")), aLinkToStartPage);
+
+    {
+      // Toggle the extended help for the current user
+      final boolean bExtendedHelp = AppHelpUI.isExtendedHelpEnabled ();
+      final JSAnonymousFunction aOnSuccess = new JSAnonymousFunction ();
+      aOnSuccess.body ().add (JSHtml.windowLocationReload ());
+      aNavbar.addChild (new BootstrapButton (bExtendedHelp ? EBootstrapButtonType.INFO
+                                                           : EBootstrapButtonType.OUTLINE_INFO).addClass (CBootstrapCSS.MS_AUTO)
+                                                                                               .addClass (CBootstrapCSS.ME_2)
+                                                                                               .setIcon (EDefaultIcon.HELP)
+                                                                                               .setTitle (bExtendedHelp ? "Collapse the help texts for your user"
+                                                                                                                        : "Expand the help texts for your user")
+                                                                                               .setOnClick (new JQueryAjaxBuilder ().url (CAjax.TOGGLE_EXTENDED_HELP.getInvocationURL (aRequestScope))
+                                                                                                                                    .method (EHttpMethod.POST)
+                                                                                                                                    .success (aOnSuccess)
+                                                                                                                                    .build ())
+                                                                                               .addChild (bExtendedHelp ? "Extended help: on"
+                                                                                                                        : "Extended help: off"));
+    }
 
     final IUser aUser = aSWEC.getLoggedInUser ();
     aNavbar.addAndReturnText ()

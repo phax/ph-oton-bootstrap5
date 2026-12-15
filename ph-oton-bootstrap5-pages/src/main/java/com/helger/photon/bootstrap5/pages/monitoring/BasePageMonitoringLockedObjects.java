@@ -32,6 +32,7 @@ import com.helger.html.hc.html.tabular.HCTable;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.security.lock.ILockInfo;
@@ -113,6 +114,14 @@ public class BasePageMonitoringLockedObjects <WPECTYPE extends IWebPageExecution
   {
     super (sID, aName, aDescription);
     m_aLockMgr = ValueEnforcer.notNull (aLockMgr, "LockManager");
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_MONITORING_LOCKEDOBJECTS;
   }
 
   @NonNull

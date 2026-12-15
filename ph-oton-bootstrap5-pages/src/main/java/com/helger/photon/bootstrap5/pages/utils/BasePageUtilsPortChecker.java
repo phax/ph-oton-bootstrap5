@@ -40,6 +40,7 @@ import com.helger.photon.bootstrap5.card.BootstrapCardBody;
 import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.core.form.FormErrorList;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.uicore.css.CPageParam;
@@ -118,6 +119,14 @@ public class BasePageUtilsPortChecker <WPECTYPE extends IWebPageExecutionContext
                                    @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_UTILS_PORT_CHECKER;
   }
 
   @Override

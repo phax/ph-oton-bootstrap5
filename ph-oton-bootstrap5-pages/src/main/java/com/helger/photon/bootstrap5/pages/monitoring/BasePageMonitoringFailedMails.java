@@ -105,6 +105,8 @@ public class BasePageMonitoringFailedMails <WPECTYPE extends IWebPageExecutionCo
     MSG_BODY ("Inhalt", "Body"),
     MSG_ATTACHMENTS ("Beilagen", "Attachments"),
     MSG_ERROR ("Fehlermeldung", "Error message"),
+    MSG_RECIPIENT_ADDRESS ("Empfängeradresse", "Recipient address"),
+    MSG_ADDRESS_VALID ("Adresse gültig", "Address valid"),
     RESENT_SUCCESS ("Das E-Mail wurde erneut versendet.", "The email was scheduled for resending."),
     RESENT_ALL_SUCCESS_1 ("Es wurde 1 E-Mail erneut versendet.", "1 email was scheduled for resending."),
     RESENT_ALL_SUCCESS_N ("Es wurden {0} E-Mails erneut versendet.", "{0} emails were scheduled for resending."),
@@ -305,6 +307,14 @@ public class BasePageMonitoringFailedMails <WPECTYPE extends IWebPageExecutionCo
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_MONITORING_FAILEDMAILS;
+  }
+
+  @Override
   protected boolean isActionAllowed (@NonNull final WPECTYPE aWPEC,
                                      @NonNull final EWebPageFormAction eFormAction,
                                      @Nullable final FailedMailData aSelectedObject)
@@ -445,7 +455,9 @@ public class BasePageMonitoringFailedMails <WPECTYPE extends IWebPageExecutionCo
       if (aError.hasAnyDetails ())
       {
         aDetailsTable = new BootstrapTable ();
-        aDetailsTable.addHeaderRow ().addCells ("Empfänger Adresse", "Adresse gültig", "Fehlermeldung");
+        aDetailsTable.addHeaderRow ().addCells (EText.MSG_RECIPIENT_ADDRESS.getDisplayText (aDisplayLocale),
+                                                 EText.MSG_ADDRESS_VALID.getDisplayText (aDisplayLocale),
+                                                 EText.MSG_ERROR.getDisplayText (aDisplayLocale));
         for (final MailSendDetails aMailSendDetail : aError.getAllDetails ())
         {
           final HCRow aRow = aDetailsTable.addBodyRow ();

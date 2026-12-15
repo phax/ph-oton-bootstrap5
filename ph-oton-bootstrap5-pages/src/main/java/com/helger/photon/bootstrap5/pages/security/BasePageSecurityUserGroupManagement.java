@@ -227,6 +227,14 @@ public class BasePageSecurityUserGroupManagement <WPECTYPE extends IWebPageExecu
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SECURITY_USER_GROUP;
+  }
+
+  @Override
   @Nullable
   protected String getObjectDisplayName (@NonNull final WPECTYPE aWPEC, @NonNull final IUserGroup aSelectedObject)
   {

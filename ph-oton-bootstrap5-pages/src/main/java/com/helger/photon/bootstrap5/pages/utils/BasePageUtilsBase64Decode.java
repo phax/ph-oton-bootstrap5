@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.codec.base64.Base64;
@@ -47,6 +48,7 @@ import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapFormHelper;
 import com.helger.photon.bootstrap5.grid.BootstrapRow;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.core.form.FormErrorList;
 import com.helger.photon.core.form.RequestField;
 import com.helger.photon.core.form.RequestFieldBoolean;
@@ -57,7 +59,10 @@ import com.helger.photon.uicore.page.EWebPageText;
 import com.helger.photon.uicore.page.IWebPageExecutionContext;
 import com.helger.servlet.response.EContentDispositionType;
 import com.helger.text.IMultilingualText;
+import com.helger.text.display.IHasDisplayTextWithArgs;
 import com.helger.text.locale.LocaleFormatter;
+import com.helger.text.resolve.DefaultTextResolver;
+import com.helger.text.util.TextHelper;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
 
@@ -72,6 +77,40 @@ import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
 public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContext> extends
                                        AbstractBootstrapWebPage <WPECTYPE>
 {
+  @Translatable
+  protected enum EText implements IHasDisplayTextWithArgs
+  {
+    ERR_CHARSET_REQUIRED ("Um das Ergebnis als String anzuzeigen, muss ein Zeichensatz ausgewählt werden!",
+                          "To show result as String, a Charset must be selected!"),
+    ERR_DECODE_EMPTY ("Bitte geben Sie einen String zum Dekodieren an!",
+                      "Please provide a String to decode!"),
+    ERR_NOT_BASE64 ("Der angegebene String ist nicht Base64-kodiert!",
+                    "The provided String to decode is not Base64 encoded!"),
+    MSG_DECODED ("Der Inhalt wurde von {0} Zeichen in {1} Bytes (={2}) dekodiert!",
+                 "Content decoded from {0} characters to {1} bytes (={2})!"),
+    MSG_SHOWING_IN_CHARSET (" Das Ergebnis wird im Zeichensatz ''{0}'' angezeigt",
+                            " Showing result in charset ''{0}''"),
+    MSG_DOWNLOAD ("Dekodierte Ergebnisdatei herunterladen", "Download decoded result file"),
+    MSG_CONTENT ("Zu dekodierender Inhalt", "Content to decode"),
+    MSG_CONTENT_PLACEHOLDER ("Base64-kodierter Text", "Text to be Base64 decoded"),
+    MSG_SHOW_AS_STRING ("Ergebnis als String anzeigen?", "Show result as String?"),
+    MSG_CHARSET ("Zeichensatz", "Charset"),
+    MSG_BUTTON_DECODE ("Base64-dekodierte Version erstellen", "Create Base64 decoded version");
+
+    private final IMultilingualText m_aTP;
+
+    EText (@NonNull final String sDE, @NonNull final String sEN)
+    {
+      m_aTP = TextHelper.create_DE_EN (sDE, sEN);
+    }
+
+    @Nullable
+    public String getDisplayText (@NonNull final Locale aContentLocale)
+    {
+      return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);
+    }
+  }
+
   public static class Decoded extends AbstractSessionWebSingleton
   {
     private byte [] m_aData;
@@ -148,6 +187,14 @@ public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContex
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_UTILS_BASE64_DECODE;
+  }
+
+  @Override
   public void fillContent (@NonNull final WPECTYPE aWPEC)
   {
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
@@ -164,31 +211,31 @@ public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContex
       final String sDecode = aWPEC.params ().getAsString (FIELD_DECODE);
 
       if (aCharset == null && bShowAsString)
-        aFormErrors.addFieldError (FIELD_CHARSET, "To show result as String, a Charset must be selected!");
+        aFormErrors.addFieldError (FIELD_CHARSET, EText.ERR_CHARSET_REQUIRED.getDisplayText (aDisplayLocale));
 
       if (StringHelper.isEmpty (sDecode))
-        aFormErrors.addFieldError (FIELD_DECODE, "Please provide a String to decode!");
+        aFormErrors.addFieldError (FIELD_DECODE, EText.ERR_DECODE_EMPTY.getDisplayText (aDisplayLocale));
 
       byte [] aDecoded = null;
       if (aFormErrors.isEmpty ())
       {
         aDecoded = Base64.safeDecode (sDecode);
         if (aDecoded == null)
-          aFormErrors.addFieldError (FIELD_DECODE, "The provided String to decode is not Base64 encoded!");
+          aFormErrors.addFieldError (FIELD_DECODE, EText.ERR_NOT_BASE64.getDisplayText (aDisplayLocale));
       }
 
       if (aFormErrors.isEmpty ())
       {
-        aNodeList.addChild (success ("Content decoded from " +
-                                     sDecode.length () +
-                                     " characters to " +
-                                     aDecoded.length +
-                                     " bytes (=" +
-                                     LocaleFormatter.getFormattedPercent ((double) aDecoded.length / sDecode.length (),
-                                                                          2,
-                                                                          aDisplayLocale) +
-                                     ")!" +
-                                     (bShowAsString ? " Showing result in charset '" + aCharset.name () + "'" : "")));
+        aNodeList.addChild (success (EText.MSG_DECODED.getDisplayTextWithArgs (aDisplayLocale,
+                                                                Integer.valueOf (sDecode.length ()),
+                                                                Integer.valueOf (aDecoded.length),
+                                                                LocaleFormatter.getFormattedPercent ((double) aDecoded.length /
+                                                                                                     sDecode.length (),
+                                                                                                     2,
+                                                                                                     aDisplayLocale)) +
+                                     (bShowAsString ? EText.MSG_SHOWING_IN_CHARSET.getDisplayTextWithArgs (aDisplayLocale,
+                                                                                                          aCharset.name ())
+                                                    : "")));
         if (bShowAsString)
         {
           // Show as string
@@ -210,7 +257,7 @@ public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContex
           Decoded.getInstance ().setData (aDecoded, aMimeType);
 
           // Print download link
-          aNodeList.addChild (success (a (AJAX_GET_DECODED.getInvocationURL (aRequestScope)).addChild ("Download decoded result file")));
+          aNodeList.addChild (success (a (AJAX_GET_DECODED.getInvocationURL (aRequestScope)).addChild (EText.MSG_DOWNLOAD.getDisplayText (aDisplayLocale))));
         }
       }
     }
@@ -221,18 +268,18 @@ public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContex
     final BootstrapForm aForm = aNodeList.addAndReturnChild (getUIHandler ().createFormSelf (aWPEC));
     aForm.setEncTypeFileUpload ();
     aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_PERFORM));
-    aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("Content to decode")
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_CONTENT.getDisplayText (aDisplayLocale))
                                                  .setCtrl (new HCTextArea (new RequestField (FIELD_DECODE)).setRows (10)
                                                                                                            .addClass (CBootstrapCSS.FONT_MONOSPACE)
-                                                                                                           .setPlaceholder ("Text to be Base64 decoded"))
+                                                                                                           .setPlaceholder (EText.MSG_CONTENT_PLACEHOLDER.getDisplayText (aDisplayLocale)))
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_DECODE)));
 
     final HCCheckBox aShowAsString = new HCCheckBox (new RequestFieldBoolean (FIELD_SHOW_AS_STRING,
                                                                               DEFAULT_SHOW_AS_STRING));
-    aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Show result as String?")
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.MSG_SHOW_AS_STRING.getDisplayText (aDisplayLocale))
                                                  .setCtrl (aShowAsString)
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_SHOW_AS_STRING)));
-    aForm.addFormGroup (new BootstrapFormGroup ().setLabel ("Charset")
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabel (EText.MSG_CHARSET.getDisplayText (aDisplayLocale))
                                                  .setCtrl (new HCCharsetSelect (new RequestField (FIELD_CHARSET,
                                                                                                   StandardCharsets.UTF_8.name ()),
                                                                                 true,
@@ -242,6 +289,6 @@ public class BasePageUtilsBase64Decode <WPECTYPE extends IWebPageExecutionContex
     if (!bShowAsString)
       aCharsetRow.addStyle (CCSSProperties.DISPLAY_NONE);
     aShowAsString.addEventHandler (EJSEvent.CLICK, JQuery.idRef (aCharsetRow).toggle ());
-    aForm.addChild (new BootstrapSubmitButton ().addChild ("Create Base64 decoded version").setIcon (EDefaultIcon.YES));
+    aForm.addChild (new BootstrapSubmitButton ().addChild (EText.MSG_BUTTON_DECODE.getDisplayText (aDisplayLocale)).setIcon (EDefaultIcon.YES));
   }
 }

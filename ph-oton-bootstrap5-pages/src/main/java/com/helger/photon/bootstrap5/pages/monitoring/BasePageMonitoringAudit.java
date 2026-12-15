@@ -57,6 +57,7 @@ import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.nav.BootstrapNav;
 import com.helger.photon.bootstrap5.nav.EBootstrapNavType;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.bootstrap5.uictrls.datetimepicker.BootstrapDateTimePicker;
@@ -243,6 +244,14 @@ public class BasePageMonitoringAudit <WPECTYPE extends IWebPageExecutionContext>
   {
     super (sID, aName, aDescription);
     m_aAuditMgr = ValueEnforcer.notNull (aAuditMgr, "AuditManager");
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_MONITORING_AUDIT;
   }
 
   @NonNull

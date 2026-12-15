@@ -39,6 +39,7 @@ import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapViewForm;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPageForm;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.pages.handler.AbstractBootstrapWebPageActionHandler;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDTColAction;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
@@ -86,7 +87,7 @@ public class BasePageMonitoringLoginInfo <WPECTYPE extends IWebPageExecutionCont
     MSG_LOGOUTDT ("Abmeldezeit", "Logout time"),
     MSG_SESSION_ID ("Session-ID", "Session ID"),
     MSG_ATTRS ("Attribute", "Attributes"),
-    MSG_NAME ("Name", "Wert"),
+    MSG_NAME ("Name", "Name"),
     MSG_VALUE ("Wert", "Value"),
     MSG_LOGOUT_USER ("Benutzer {0} abmelden", "Log out user {0}"),
     LOGOUT_QUESTION ("Sind Sie sicher, dass Sie den Benutzer ''{0}'' abmelden wollen?",
@@ -189,6 +190,14 @@ public class BasePageMonitoringLoginInfo <WPECTYPE extends IWebPageExecutionCont
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_MONITORING_LOGININFO;
+  }
+
+  @Override
   @Nullable
   protected String getObjectDisplayName (@NonNull final WPECTYPE aWPEC, @NonNull final LoginInfo aSelectedObject)
   {
@@ -243,7 +252,7 @@ public class BasePageMonitoringLoginInfo <WPECTYPE extends IWebPageExecutionCont
 
     // Add custom attributes
     final IStringMap aAttrs = aSelectedObject.attrs ();
-    if (aAttrs.isEmpty ())
+    if (aAttrs.isNotEmpty ())
     {
       final HCTable aCustomAttrTable = new HCTable (new DTCol (EText.MSG_NAME.getDisplayText (aDisplayLocale)).setInitialSorting (ESortOrder.ASCENDING),
                                                     new DTCol (EText.MSG_VALUE.getDisplayText (aDisplayLocale))).setID (aSelectedObject.getID ());

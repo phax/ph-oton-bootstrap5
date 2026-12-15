@@ -41,6 +41,7 @@ import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapViewForm;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPageForm;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDTColAction;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
@@ -93,7 +94,7 @@ public class BasePageMonitoringSessions <WPECTYPE extends IWebPageExecutionConte
     MSG_SCOPE_SESSION_TIMEOUT_TEXT ("{0} Sekunden (={1} Minuten)", "{0} seconds (={1} minutes)"),
     MSG_SCOPE_EXPIRATION_DT ("Geplanter Ablauf", "Planned expiration date time"),
     MSG_SCOPE_IS_NEW ("Neue Session?", "Is new session?"),
-    MSG_NAME ("Name", "Wert"),
+    MSG_NAME ("Name", "Name"),
     MSG_TYPE ("Typ", "Type"),
     MSG_VALUE ("Wert", "Value"),
     MSG_MY_SESSION (" [ich]", " [me]");
@@ -134,6 +135,14 @@ public class BasePageMonitoringSessions <WPECTYPE extends IWebPageExecutionConte
                                      @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_MONITORING_SESSIONS;
   }
 
   @Override

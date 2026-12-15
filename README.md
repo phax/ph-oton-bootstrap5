@@ -100,9 +100,23 @@ Licensed under the Apache License, Version 2.0.
 
 v1.0.6 - work in progress
 * Requires at least ph-commons 12.9.2
+* Requires ph-oton 10.10.1
 * Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs. The preview is rendered on the server via a POST to a configurable URL, without storing the text
 * `BasePageSettingsSystemMessage` now uses `BootstrapMarkdownEditor`, so the edited system message can be previewed with the selected type and the configured formatter before saving
 * Added the new class `CPhotonBootstrap5Version` in `ph-oton-bootstrap5` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-oton-bootstrap5-version.properties`
+* Added English and German help texts for all admin pages created by `BootstrapPagesMenuConfigurator`, at `photon/bootstrap5/help/{language}/{pageID}.md` in `ph-oton-bootstrap5-pages`.
+  The new class `BootstrapPagesHelp` provides them via `getHelpProvider ()`; combine it with the application help via `WebPageHelpProviderList`, with the application provider first.
+  See [#3](https://github.com/phax/ph-oton-bootstrap5/issues/3)
+* The `BasePage*` classes behind the `MENU_ADMIN_*` constants now return that constant from `getHelpID ()`, so that their help is also found if they are created with a custom page ID
+* `BasePageSysInfoCACerts`, `BasePageUtilsBase64Decode`, `BasePageUtilsBase64Encode` and `BasePageUtilsHttpClient` now show German texts as well, instead of hard-coded English texts
+* `BasePageMonitoringFailedMails` now shows the header of the per-recipient error table in English as well
+* Fixed the English "Name" column header of `BasePageMonitoringLoginInfo`, `BasePageMonitoringSessions` and `BasePageAppInfoGlobalScope`, which read "Wert"
+* `BasePageMonitoringLoginInfo` now shows the custom attributes of a login if there are any (the check was inverted)
+* The user token list now labels the end of the validity as "Not after" instead of "Not before"
+* `BasePageSettingsSMTP` now keeps the stored password if the password field is left empty when editing, and shows the correct error message for an invalid socket timeout
+* `BasePageSecurityUserManagement` now checks the email address for uniqueness against the email addresses of other users (ignoring case), checks the length of the email address against `IUser.EMAIL_ADDRESS_MAX_LENGTH`, and checks that a separate user name is not used by another user
+* Fixed the labels "Trigger key" and "Verhalten bei Aussetzern:" of `BasePageAppInfoScheduler`
+* `BootstrapWebPageHelpRenderer` now shows the help box initially collapsed by default (new constant `DEFAULT_EXPANDED`); use `setExpandedPredicate` to change it
 
 v1.0.5 - 2026-12-09
 * Requires ph-oton 10.10.0

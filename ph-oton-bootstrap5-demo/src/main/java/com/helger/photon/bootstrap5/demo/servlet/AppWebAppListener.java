@@ -29,6 +29,7 @@ import com.helger.photon.bootstrap5.demo.app.AppSettings;
 import com.helger.photon.bootstrap5.demo.app.CApp;
 import com.helger.photon.bootstrap5.demo.app.job.DemoDelayedJob;
 import com.helger.photon.bootstrap5.demo.app.job.DemoLongRunningJob;
+import com.helger.photon.bootstrap5.demo.app.ui.AppHelpUI;
 import com.helger.photon.bootstrap5.demo.pub.menu.MenuPublic;
 import com.helger.photon.bootstrap5.demo.secure.menu.MenuSecure;
 import com.helger.photon.bootstrap5.servlet.WebAppListenerBootstrap;
@@ -190,6 +191,9 @@ public final class AppWebAppListener extends WebAppListenerBootstrap
                                      AjaxExecutorDataTablesI18N.REQUEST_PARAM_LANGUAGE_ID)
                  .addPlugin (new DataTablesPluginSearchHighlight ());
     });
+
+    // Show the help texts of the admin pages
+    AppHelpUI.init ();
   }
 
   @Override
@@ -212,6 +216,7 @@ public final class AppWebAppListener extends WebAppListenerBootstrap
     aAjaxRegistry.registerFunction (CAjax.LOGIN);
     aAjaxRegistry.registerFunction (CAjax.UPDATE_MENU_VIEW_PUB);
     aAjaxRegistry.registerFunction (CAjax.UPDATE_MENU_VIEW_SEC);
+    aAjaxRegistry.registerFunction (CAjax.TOGGLE_EXTENDED_HELP);
   }
 
   @Override

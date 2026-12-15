@@ -34,6 +34,7 @@ import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapViewForm;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.uicore.UITextFormatter;
@@ -68,7 +69,7 @@ public class BasePageAppInfoGlobalScope <WPECTYPE extends IWebPageExecutionConte
     MSG_SCOPE_IN_DESTRUCTION ("Kontext in Zerstörung?", "Scope in destruction?"),
     MSG_SCOPE_DESTROYED ("Kontext zerstört?", "Scope destroyed?"),
     MSG_SCOPE_ATTRS ("Attribute", "Attributes"),
-    MSG_NAME ("Name", "Wert"),
+    MSG_NAME ("Name", "Name"),
     MSG_TYPE ("Typ", "Type"),
     MSG_VALUE ("Wert", "Value");
 
@@ -108,6 +109,14 @@ public class BasePageAppInfoGlobalScope <WPECTYPE extends IWebPageExecutionConte
                                      @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_GLOBAL_SCOPE;
   }
 
   @NonNull

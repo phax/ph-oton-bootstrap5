@@ -145,6 +145,8 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
     ERROR_LOGINNAME_REQUIRED ("Es muss ein Benutzername angegeben werden!", "A user name must be specified!"),
     ERROR_LOGINNAME_TOO_LONG ("Die Länge des Benutzername ({0}) darf {1} Zeichen nicht übersteigen!",
                               "The user name length ({0}) must not exceed {1} characters!"),
+    ERROR_LOGINNAME_IN_USE ("Ein anderer Benutzer mit diesem Benutzernamen existiert bereits!",
+                            "Another user with this user name already exists!"),
     ERROR_LASTNAME_REQUIRED ("Es muss ein Nachname angegeben werden!", "A last name must be specified!"),
     ERROR_EMAIL_REQUIRED ("Es muss eine E-Mail-Adresse angegeben werden!", "An email address must be specified!"),
     ERROR_EMAIL_TOO_LONG ("Die Länge der E-Mail-Adresse ({0}) darf {1} Zeichen nicht übersteigen!",
@@ -372,6 +374,14 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
   {
     super (sID, aName, aDescription);
     _init ();
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SECURITY_USER;
   }
 
   @NonNull
@@ -634,6 +644,14 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
                                      EText.ERROR_LOGINNAME_TOO_LONG.getDisplayTextWithArgs (aDisplayLocale,
                                                                                             Integer.toString (sLoginName.length ()),
                                                                                             Integer.toString (IUser.LOGIN_NAME_MAX_LENGTH)));
+        else
+        {
+          final IUser aSameLoginUser = aUserMgr.getUserOfLoginName (sLoginName);
+          if (aSameLoginUser != null)
+            if (!bEdit || !aSameLoginUser.equals (aSelectedObject))
+              aFormErrors.addFieldError (FIELD_LOGINNAME,
+                                         EText.ERROR_LOGINNAME_IN_USE.getDisplayText (aDisplayLocale));
+        }
     }
 
     if (StringHelper.isEmpty (sLastName))
@@ -651,18 +669,21 @@ public class BasePageSecurityUserManagement <WPECTYPE extends IWebPageExecutionC
       if (!EmailAddressHelper.isValid (sEmailAddress))
         aFormErrors.addFieldError (FIELD_EMAILADDRESS, EText.ERROR_EMAIL_INVALID.getDisplayText (aDisplayLocale));
       else
-        if (sLoginName.length () > IUser.EMAIL_ADDRESS_MAX_LENGTH)
+        if (sEmailAddress.length () > IUser.EMAIL_ADDRESS_MAX_LENGTH)
         {
           aFormErrors.addFieldError (FIELD_EMAILADDRESS,
                                      EText.ERROR_EMAIL_TOO_LONG.getDisplayTextWithArgs (aDisplayLocale,
-                                                                                        Integer.toString (sLoginName.length ()),
-                                                                                        Integer.toString (IUser.LOGIN_NAME_MAX_LENGTH)));
+                                                                                        Integer.toString (sEmailAddress.length ()),
+                                                                                        Integer.toString (IUser.EMAIL_ADDRESS_MAX_LENGTH)));
         }
         else
         {
-          final IUser aSameLoginUser = aUserMgr.getUserOfLoginName (sEmailAddress);
-          if (aSameLoginUser != null)
-            if (!bEdit || !aSameLoginUser.equals (aSelectedObject))
+          // If the email address is the login name, this also checks the uniqueness of the login name
+          IUser aSameEmailUser = aUserMgr.getUserOfEmailAddressIgnoreCase (sEmailAddress);
+          if (aSameEmailUser == null && useEmailAddressAsLoginName ())
+            aSameEmailUser = aUserMgr.getUserOfLoginName (sEmailAddress);
+          if (aSameEmailUser != null)
+            if (!bEdit || !aSameEmailUser.equals (aSelectedObject))
               aFormErrors.addFieldError (FIELD_EMAILADDRESS, EText.ERROR_EMAIL_IN_USE.getDisplayText (aDisplayLocale));
         }
 

@@ -37,6 +37,7 @@ import com.helger.photon.api.IAPIExceptionCallback;
 import com.helger.photon.api.IAPILongRunningExecutionCallback;
 import com.helger.photon.api.IAPIRegistry;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.uicore.page.EWebPageText;
@@ -110,6 +111,14 @@ public class BasePageAppInfoAPI <WPECTYPE extends IWebPageExecutionContext> exte
                              @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_API;
   }
 
   @Override

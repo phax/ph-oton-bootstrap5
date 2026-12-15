@@ -138,6 +138,14 @@ public class BasePageSettingsHTML <WPECTYPE extends IWebPageExecutionContext> ex
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SETTINGS_HTML;
+  }
+
+  @Override
   protected void fillContent (@NonNull final WPECTYPE aWPEC)
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();

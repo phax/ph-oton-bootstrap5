@@ -50,6 +50,7 @@ import com.helger.html.hc.impl.HCTextNode;
 import com.helger.io.file.FileSystemIterator;
 import com.helger.io.misc.SizeHelper;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
@@ -145,6 +146,14 @@ public class BasePageSysInfoSystemProperties <WPECTYPE extends IWebPageExecution
                                           @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SYSINFO_SYSPROPS;
   }
 
   private void _addDirectoryContent (@NonNull final BootstrapTable aTable,

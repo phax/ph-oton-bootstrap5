@@ -45,9 +45,11 @@ import com.helger.photon.uicore.page.help.WebPageHelpSettings;
 public class BootstrapWebPageHelpRenderer implements IWebPageHelpRenderer
 {
   public static final EBootstrapAlertType DEFAULT_ALERT_TYPE = EBootstrapAlertType.INFO;
+  /** By default the help box is initially collapsed */
+  public static final boolean DEFAULT_EXPANDED = false;
 
   private EBootstrapAlertType m_eAlertType = DEFAULT_ALERT_TYPE;
-  private Predicate <IWebPageExecutionContext> m_aExpandedPredicate = x -> true;
+  private Predicate <IWebPageExecutionContext> m_aExpandedPredicate = x -> DEFAULT_EXPANDED;
   private Supplier <? extends IHCNode> m_aChevronIconSupplier;
 
   public BootstrapWebPageHelpRenderer ()
@@ -79,7 +81,7 @@ public class BootstrapWebPageHelpRenderer implements IWebPageHelpRenderer
    *
    * @param aExpandedPredicate
    *        The predicate. <code>true</code> means expanded. May not be <code>null</code>. By default
-   *        the box is always expanded.
+   *        the box is always collapsed (see {@link #DEFAULT_EXPANDED}).
    * @return this for chaining
    */
   @NonNull

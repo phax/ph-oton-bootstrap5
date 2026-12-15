@@ -172,6 +172,14 @@ public class BasePageSecurityRoleManagement <WPECTYPE extends IWebPageExecutionC
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SECURITY_ROLE;
+  }
+
+  @Override
   @Nullable
   protected String getObjectDisplayName (@NonNull final WPECTYPE aWPEC, @NonNull final IRole aSelectedObject)
   {

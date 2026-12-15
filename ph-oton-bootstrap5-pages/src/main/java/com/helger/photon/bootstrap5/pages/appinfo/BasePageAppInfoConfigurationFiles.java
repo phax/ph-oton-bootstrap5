@@ -28,6 +28,7 @@ import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.nav.BootstrapTabBox;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.prism.BootstrapPrismJS;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.core.configfile.ConfigurationFile;
@@ -96,6 +97,14 @@ public class BasePageAppInfoConfigurationFiles <WPECTYPE extends IWebPageExecuti
                                             @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_CONFIGFILES;
   }
 
   @Override

@@ -54,6 +54,7 @@ import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapViewForm;
 import com.helger.photon.bootstrap5.nav.BootstrapTabBox;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.core.EPhotonCoreText;
 import com.helger.photon.uicore.icon.EDefaultIcon;
@@ -126,7 +127,7 @@ public class BasePageAppInfoScheduler <WPECTYPE extends IWebPageExecutionContext
     MSG_LISTENERS ("Job Listener", "Job listeners"),
     MSG_JOB_CLASS ("Job: ", "Job: "),
     MSG_TRIGGER_CLASS ("Trigger: ", "Trigger: "),
-    MSG_TRIGGER_KEY ("Trigger Key: ", "trigger Key: "),
+    MSG_TRIGGER_KEY ("Trigger Key: ", "Trigger key: "),
     MSG_START_TIME ("Startzeit: ", "Start time: "),
     MSG_END_TIME ("Endzeit: ", "End time: "),
     MSG_PREVIOUS_FIRE_TIME ("Letzter Aufruf: ", "Previous fire time: "),
@@ -137,7 +138,7 @@ public class BasePageAppInfoScheduler <WPECTYPE extends IWebPageExecutionContext
     MSG_REFIRE_COUNT ("Anzahl Wiederholungen: ", "Refire count: "),
     MSG_RECOVERING ("Wiederherstellung: ", "Recovering: "),
     MSG_FIRE_INSTANCE_ID ("Ausführungs-ID: ", "Fire instance ID: "),
-    MSG_MISFIRE_INSTRUCTIONS ("Verhalten bei Aussetzern", "Misfire instructions: "),
+    MSG_MISFIRE_INSTRUCTIONS ("Verhalten bei Aussetzern: ", "Misfire instructions: "),
     MSG_TRIGGER_STATE ("Trigger-Status: ", "Trigger state: "),
     MSG_CALENDAR_NAME ("Kalender: ", "Calendar: "),
     MSG_MAY_FIRE_AGAIN ("Kann erneut auslösen: ", "May fire again: "),
@@ -208,6 +209,14 @@ public class BasePageAppInfoScheduler <WPECTYPE extends IWebPageExecutionContext
                                    @Nullable final IMultilingualText aDescription)
   {
     super (sID, aName, aDescription);
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_SCHEDULER;
   }
 
   /**

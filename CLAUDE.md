@@ -40,6 +40,10 @@ Bootstrap 5 removed its jQuery plugin API. Every *Bootstrap* call this library e
 
 jQuery itself is *not* gone from the runtime: `PhotonStubInitializer` registers `EUICoreJSPathProvider.JQUERY_3` globally for ph-oton's own uicore JS, `ph-oton-jquery` supplies `JQuerySelector` as a selector-string source, and the default `IHCOnDocumentReadyProvider` wraps inline scripts in `$(document).ready(...)`. So a *rendered* script may legitimately contain `$` — assert on the JS body (`jsAttach ().getJSCode ()`), not on the rendered wrapper.
 
+## Admin page help texts
+
+`ph-oton-bootstrap5-pages` ships Markdown help texts for the admin pages at `src/main/resources/photon/bootstrap5/help/{en,de}/<helpID>.md`, served by `BootstrapPagesHelp.getHelpProvider ()`. The help ID is the value of the page's `MENU_ADMIN_*` constant in `BootstrapPagesMenuConfigurator`; each `BasePage*` class returns it from `getHelpID ()`. `BootstrapPagesHelpTest` requires that every help file belongs to a `MENU_ADMIN_*` ID and that `en` and `de` contain the same files. When a page's behaviour or labels change, update both help texts as well. A new admin page needs a constant, a `getHelpID ()` override and both help files. `BootstrapWebPageHelpRenderer` shows the help box collapsed unless its expanded predicate says otherwise (`DEFAULT_EXPANDED` = `false`). The demo registers the help in `AppHelpUI.init ()`; its *Extended help* navbar button (`CAjax.TOGGLE_EXTENDED_HELP`, POST only) toggles the per-user setting `demo.ui.extendedhelp.enabled`, which defaults to `false`.
+
 ## Adding or updating a JS/CSS resource
 
 The full chain — skipping a step makes the tests fail, not the compiler:

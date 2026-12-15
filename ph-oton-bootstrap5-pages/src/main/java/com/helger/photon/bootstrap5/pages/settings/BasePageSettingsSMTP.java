@@ -122,8 +122,8 @@ public class BasePageSettingsSMTP <WPECTYPE extends IWebPageExecutionContext> ex
     ERROR_CHARSET_INVALID ("Der ausgewählte Zeichensatz ist ungültig!", "The selected character set is invalid!"),
     ERROR_CONNECTION_TIMEOUT_INVALID ("Das Verbindungs-Timeout muss größer oder gleich 0 sein!",
                                       "The connection timeout must be greater or equal to 0!"),
-    ERROR_SOCKET_TIMEOUT_INVALID ("Das Verbindungs-Timeout muss größer oder gleich 0 sein!",
-                                  "The connection timeout must be greater or equal to 0!"),
+    ERROR_SOCKET_TIMEOUT_INVALID ("Das Sende-Timeout muss größer oder gleich 0 sein!",
+                                  "The socket timeout must be greater or equal to 0!"),
     SUCCESS_CREATE ("Die neue SMTP-Einstellungen wurden erfolgreich angelegt!",
                     "Successfully created the new SMTP settings!"),
     SUCCESS_EDIT ("Die SMTP-Einstellungen wurde erfolgreich bearbeitet!", "Successfully edited the SMTP settings!"),
@@ -335,6 +335,14 @@ public class BasePageSettingsSMTP <WPECTYPE extends IWebPageExecutionContext> ex
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SETTINGS_SMTP;
+  }
+
+  @Override
   @Nullable
   protected String getObjectDisplayName (@NonNull final WPECTYPE aWPEC,
                                          @NonNull final NamedSMTPSettings aSelectedObject)
@@ -424,9 +432,9 @@ public class BasePageSettingsSMTP <WPECTYPE extends IWebPageExecutionContext> ex
     final int nPort = StringParser.parseInt (sPort, CGlobal.ILLEGAL_UINT);
     final String sUserName = aWPEC.params ().getAsString (FIELD_USERNAME);
     String sPassword = aWPEC.params ().getAsString (FIELD_PASSWORD);
-    if (sPassword == null && aSelectedObject != null)
+    if (StringHelper.isEmpty (sPassword) && aSelectedObject != null)
     {
-      // Password is not changed
+      // Password is not changed - the password field is always rendered empty
       sPassword = aSelectedObject.getSMTPSettings ().getPassword ();
     }
     final String sCharset = aWPEC.params ().getAsString (FIELD_CHARSET);
@@ -460,7 +468,7 @@ public class BasePageSettingsSMTP <WPECTYPE extends IWebPageExecutionContext> ex
 
     if (nSocketTimeoutMS < 0)
       aFormErrors.addFieldError (FIELD_SOCKET_TIMEOUT,
-                                 EText.ERROR_CONNECTION_TIMEOUT_INVALID.getDisplayText (aDisplayLocale));
+                                 EText.ERROR_SOCKET_TIMEOUT_INVALID.getDisplayText (aDisplayLocale));
 
     if (aFormErrors.isEmpty ())
     {

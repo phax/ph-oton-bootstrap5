@@ -21,6 +21,7 @@ import java.util.function.Predicate;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.ajax.decl.AjaxFunctionDeclaration;
 import com.helger.photon.ajax.decl.IAjaxFunctionDeclaration;
+import com.helger.http.EHttpMethod;
 import com.helger.photon.bootstrap5.demo.app.CApp;
 import com.helger.photon.security.login.LoggedInUserManager;
 import com.helger.photon.uictrls.datatables.ajax.AjaxExecutorDataTables;
@@ -53,6 +54,11 @@ public final class CAjax
   public static final IAjaxFunctionDeclaration UPDATE_MENU_VIEW_SEC = AjaxFunctionDeclaration.builder ("updateMenuViewSec")
                                                                                              .executor (AjaxExecutorSecureUpdateMenuView.class)
                                                                                              .filter (FILTER_LOGIN)
+                                                                                             .build ();
+  public static final IAjaxFunctionDeclaration TOGGLE_EXTENDED_HELP = AjaxFunctionDeclaration.builder ("toggleExtendedHelp")
+                                                                                             .executor (AjaxExecutorSecureToggleExtendedHelp.class)
+                                                                                             .filter (x -> x.getHttpMethod () == EHttpMethod.POST &&
+                                                                                                           FILTER_LOGIN.test (x))
                                                                                              .build ();
 
   private CAjax ()

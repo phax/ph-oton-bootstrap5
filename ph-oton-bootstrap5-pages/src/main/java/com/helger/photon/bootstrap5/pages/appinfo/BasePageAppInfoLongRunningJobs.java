@@ -47,6 +47,7 @@ import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.form.BootstrapViewForm;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPageForm;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.pages.handler.AbstractBootstrapWebPageActionHandler;
 import com.helger.photon.bootstrap5.pages.handler.AbstractBootstrapWebPageActionHandlerDelete;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
@@ -207,6 +208,14 @@ public class BasePageAppInfoLongRunningJobs <WPECTYPE extends IWebPageExecutionC
     m_aJobMgr = ValueEnforcer.notNull (aJobMgr, "JobMgr");
     m_aResultMgr = ValueEnforcer.notNull (aResultMgr, "ResultMgr");
     _init ();
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_LONG_RUNNING_JOBS;
   }
 
   @NonNull

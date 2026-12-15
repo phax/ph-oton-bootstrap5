@@ -377,6 +377,14 @@ public class BasePageSecurityUserTokenManagement <WPECTYPE extends IWebPageExecu
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_SECURITY_USER_TOKEN;
+  }
+
+  @Override
   protected IValidityIndicator isValidToDisplayPage (@NonNull final WPECTYPE aWPEC)
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();

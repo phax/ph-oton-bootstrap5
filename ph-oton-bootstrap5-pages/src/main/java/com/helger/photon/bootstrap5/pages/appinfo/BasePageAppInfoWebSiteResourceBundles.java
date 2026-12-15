@@ -43,6 +43,7 @@ import com.helger.photon.app.resource.WebSiteResourceCache;
 import com.helger.photon.bootstrap5.button.BootstrapButton;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.table.BootstrapTable;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.core.EPhotonCoreText;
@@ -141,6 +142,14 @@ public class BasePageAppInfoWebSiteResourceBundles <WPECTYPE extends IWebPageExe
   {
     super (sID, aName, aDescription);
     m_aResBundleMgr = ValueEnforcer.notNull (aResBundleMgr, "ResBundleMgr");
+  }
+
+  @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_APPINFO_WEBRESBUNDLE;
   }
 
   @NonNull

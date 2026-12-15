@@ -35,6 +35,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.Translatable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.IHasID;
@@ -62,6 +63,7 @@ import com.helger.photon.bootstrap5.button.BootstrapSubmitButton;
 import com.helger.photon.bootstrap5.form.BootstrapForm;
 import com.helger.photon.bootstrap5.form.BootstrapFormGroup;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
+import com.helger.photon.bootstrap5.pages.BootstrapPagesMenuConfigurator;
 import com.helger.photon.bootstrap5.uictrls.datatables.BootstrapDataTables;
 import com.helger.photon.bootstrap5.uictrls.ext.BootstrapTechnicalUI;
 import com.helger.photon.core.form.FormErrorList;
@@ -73,6 +75,9 @@ import com.helger.photon.uicore.page.IWebPageExecutionContext;
 import com.helger.photon.uictrls.datatables.DataTablesLengthMenu;
 import com.helger.photon.uictrls.datatables.column.DTCol;
 import com.helger.text.IMultilingualText;
+import com.helger.text.display.IHasDisplayTextWithArgs;
+import com.helger.text.resolve.DefaultTextResolver;
+import com.helger.text.util.TextHelper;
 import com.helger.url.SimpleURL;
 
 /**
@@ -87,6 +92,56 @@ import com.helger.url.SimpleURL;
 public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext> extends
                                      AbstractBootstrapWebPage <WPECTYPE>
 {
+  @Translatable
+  protected enum EText implements IHasDisplayTextWithArgs
+  {
+    MSG_INTRO ("Diese Seite erlaubt beliebige HTTP(S)-Abfragen, um Probleme mit der Netzwerkverbindung zu testen.",
+               "This page allows to perform arbitrary http(s) queries to test network connectivity problems."),
+    ERR_CONFIG_EMPTY ("Es muss eine Konfiguration ausgewählt werden.",
+                      "A configuration must be selected."),
+    ERR_CONFIG_INVALID ("Bitte wählen Sie eine gültige Konfiguration aus.",
+                        "Please select a valid configuration."),
+    ERR_METHOD_EMPTY ("Es muss eine HTTP-Methode ausgewählt werden.",
+                      "A HTTP method must be selected."),
+    ERR_METHOD_INVALID ("Bitte wählen Sie eine gültige HTTP-Methode aus.",
+                        "Please select a valid HTTP method."),
+    ERR_URI_EMPTY ("Es muss eine URI angegeben werden.", "A URI must be provided."),
+    ERR_URI_INVALID ("Die URI muss mit ''http://'' oder ''https://'' beginnen",
+                     "The URI must start with ''http://'' or ''https://''"),
+    MSG_OUTPUT_OF_QUERYING ("Ergebnis der Abfrage von ", "Output of querying "),
+    MSG_USING (" mit ", " using "),
+    MSG_SUCCESS ("Erfolg", "success"),
+    MSG_ERROR ("Fehler", "error"),
+    MSG_DURATION ("Die Abfrage dauerte {0} Millisekunden", "Querying took {0} milliseconds"),
+    MSG_PROTOCOL_VERSION ("Protokollversion der Antwort: ", "Response protocol version: "),
+    MSG_STATUS_CODE ("Statuscode der Antwort: ", "Response status code: "),
+    MSG_REASON_PHRASE ("Statustext der Antwort: ", "Response reason phrase: "),
+    MSG_CHARSET ("Verwendeter Zeichensatz der Antwort: ", "Response charset used: "),
+    MSG_HEADERS ("HTTP-Header der Antwort:", "Response HTTP headers:"),
+    MSG_NAME ("Name", "Name"),
+    MSG_VALUE ("Wert", "Value"),
+    MSG_CONFIG ("Zu verwendende Konfiguration", "Configuration to use"),
+    MSG_HTTP_METHOD ("HTTP-Methode", "HTTP method"),
+    MSG_URI ("Abzufragende URI", "URI to query"),
+    MSG_URI_HELP_1 ("Die abzufragende URI. Sie muss mit ", "The URI to query. Must start with "),
+    MSG_URI_HELP_2 (" oder ", " or "),
+    MSG_URI_HELP_3 (" beginnen.", "."),
+    MSG_BUTTON_QUERY ("Jetzt abfragen", "Query now");
+
+    private final IMultilingualText m_aTP;
+
+    EText (@NonNull final String sDE, @NonNull final String sEN)
+    {
+      m_aTP = TextHelper.create_DE_EN (sDE, sEN);
+    }
+
+    @Nullable
+    public String getDisplayText (@NonNull final Locale aContentLocale)
+    {
+      return DefaultTextResolver.getTextStatic (this, m_aTP, aContentLocale);
+    }
+  }
+
   public interface IHttpClientMetaProvider
   {
     /**
@@ -274,12 +329,20 @@ public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext>
   }
 
   @Override
+  @NonNull
+  @Nonempty
+  public String getHelpID ()
+  {
+    return BootstrapPagesMenuConfigurator.MENU_ADMIN_UTILS_HTTP_CLIENT;
+  }
+
+  @Override
   protected void fillContent (@NonNull final WPECTYPE aWPEC)
   {
     final HCNodeList aNodeList = aWPEC.getNodeList ();
     final Locale aDisplayLocale = aWPEC.getDisplayLocale ();
 
-    aNodeList.addChild (info ("This page allows to perform arbitrary http(s) queries to test network connectivity problems."));
+    aNodeList.addChild (info (EText.MSG_INTRO.getDisplayText (aDisplayLocale)));
 
     final FormErrorList aFormErrors = new FormErrorList ();
     if (aWPEC.hasAction (CPageParam.ACTION_PERFORM))
@@ -291,22 +354,22 @@ public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext>
       final String sURI = aWPEC.params ().getAsStringTrimmed (FIELD_URI);
 
       if (StringHelper.isEmpty (sConfigID))
-        aFormErrors.addFieldError (FIELD_CONFIG, "A configuration must be selected.");
+        aFormErrors.addFieldError (FIELD_CONFIG, EText.ERR_CONFIG_EMPTY.getDisplayText (aDisplayLocale));
       else
         if (aConfig == null)
-          aFormErrors.addFieldError (FIELD_CONFIG, "Please select a valid configuration.");
+          aFormErrors.addFieldError (FIELD_CONFIG, EText.ERR_CONFIG_INVALID.getDisplayText (aDisplayLocale));
 
       if (StringHelper.isEmpty (sHttpMethod))
-        aFormErrors.addFieldError (FIELD_HTTP_METHOD, "A HTTP method must be selected.");
+        aFormErrors.addFieldError (FIELD_HTTP_METHOD, EText.ERR_METHOD_EMPTY.getDisplayText (aDisplayLocale));
       else
         if (eHttpMethod == null)
-          aFormErrors.addFieldError (FIELD_HTTP_METHOD, "Please select a valid HTTP method.");
+          aFormErrors.addFieldError (FIELD_HTTP_METHOD, EText.ERR_METHOD_INVALID.getDisplayText (aDisplayLocale));
 
       if (StringHelper.isEmpty (sURI))
-        aFormErrors.addFieldError (FIELD_URI, "A URI must be provided.");
+        aFormErrors.addFieldError (FIELD_URI, EText.ERR_URI_EMPTY.getDisplayText (aDisplayLocale));
       else
         if (!sURI.startsWith ("http://") && !sURI.startsWith ("https://"))
-          aFormErrors.addFieldError (FIELD_URI, "The URI must start with 'http://' or 'https://'");
+          aFormErrors.addFieldError (FIELD_URI, EText.ERR_URI_INVALID.getDisplayText (aDisplayLocale));
       if (aFormErrors.isEmpty ())
       {
         String sResultContent;
@@ -343,27 +406,27 @@ public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext>
         }
         aSW.stop ();
 
-        aNodeList.addChild (div ("Output of querying ").addChild (code (sURI))
-                                                       .addChild (" using ")
+        aNodeList.addChild (div (EText.MSG_OUTPUT_OF_QUERYING.getDisplayText (aDisplayLocale)).addChild (code (sURI))
+                                                       .addChild (EText.MSG_USING.getDisplayText (aDisplayLocale))
                                                        .addChild (em (aConfig.getDisplayName ()))
                                                        .addChild (": ")
-                                                       .addChild (bSuccess ? badgeSuccess ("success")
-                                                                           : badgeDanger ("error")));
-        aNodeList.addChild (div ("Querying took " + aSW.getMillis () + " milliseconds"));
+                                                       .addChild (bSuccess ? badgeSuccess (EText.MSG_SUCCESS.getDisplayText (aDisplayLocale))
+                                                                           : badgeDanger (EText.MSG_ERROR.getDisplayText (aDisplayLocale))));
+        aNodeList.addChild (div (EText.MSG_DURATION.getDisplayTextWithArgs (aDisplayLocale, Long.valueOf (aSW.getMillis ()))));
         if (aResponseHdl.m_aUsedStatusLine != null)
         {
           // toString of ProtocolVersion is fine
-          aNodeList.addChild (div ("Response protocol version: ").addChild (code (String.valueOf (aResponseHdl.m_aUsedStatusLine.getProtocolVersion ()))));
-          aNodeList.addChild (div ("Response status code: ").addChild (code (Integer.toString (aResponseHdl.m_aUsedStatusLine.getStatusCode ()))));
-          aNodeList.addChild (div ("Response reason phrase: ").addChild (code (aResponseHdl.m_aUsedStatusLine.getReasonPhrase ())));
+          aNodeList.addChild (div (EText.MSG_PROTOCOL_VERSION.getDisplayText (aDisplayLocale)).addChild (code (String.valueOf (aResponseHdl.m_aUsedStatusLine.getProtocolVersion ()))));
+          aNodeList.addChild (div (EText.MSG_STATUS_CODE.getDisplayText (aDisplayLocale)).addChild (code (Integer.toString (aResponseHdl.m_aUsedStatusLine.getStatusCode ()))));
+          aNodeList.addChild (div (EText.MSG_REASON_PHRASE.getDisplayText (aDisplayLocale)).addChild (code (aResponseHdl.m_aUsedStatusLine.getReasonPhrase ())));
         }
         if (aResponseHdl.m_aUsedCharset != null)
-          aNodeList.addChild (div ("Response charset used: ").addChild (code (aResponseHdl.m_aUsedCharset.name ())));
+          aNodeList.addChild (div (EText.MSG_CHARSET.getDisplayText (aDisplayLocale)).addChild (code (aResponseHdl.m_aUsedCharset.name ())));
         if (aResponseHdl.m_aUsedHeaders.isNotEmpty ())
         {
-          aNodeList.addChild (div ("Response HTTP headers:"));
-          final HCTable aTable = new HCTable (new DTCol ("Name").setInitialSorting (ESortOrder.ASCENDING),
-                                              new DTCol ("Value")).setID ("httpresponseheaders");
+          aNodeList.addChild (div (EText.MSG_HEADERS.getDisplayText (aDisplayLocale)));
+          final HCTable aTable = new HCTable (new DTCol (EText.MSG_NAME.getDisplayText (aDisplayLocale)).setInitialSorting (ESortOrder.ASCENDING),
+                                              new DTCol (EText.MSG_VALUE.getDisplayText (aDisplayLocale))).setID ("httpresponseheaders");
           aResponseHdl.m_aUsedHeaders.forEachSingleHeader ((n, v) -> aTable.addBodyRow ().addCells (n, v), false);
           final BootstrapDataTables aDT = BootstrapDataTables.createDefaultDataTables (aWPEC, aTable);
           aDT.setLengthMenu (DataTablesLengthMenu.INSTANCE_ALL);
@@ -389,7 +452,7 @@ public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext>
       aSelect.addOptionPleaseSelect (aDisplayLocale);
       for (final IHttpClientConfig aHCC : HttpClientConfigRegistry.iterate ())
         aSelect.addOption (aHCC.getID (), aHCC.getDisplayName ());
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("Configuration to use")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_CONFIG.getDisplayText (aDisplayLocale))
                                                    .setCtrl (aSelect)
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_CONFIG)));
     }
@@ -399,19 +462,19 @@ public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext>
       for (final EHttpMethod e : EHttpMethod.values ())
         if (e != EHttpMethod.CONNECT)
           aSelect.addOption (e.getName ());
-      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("HTTP method")
+      aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_HTTP_METHOD.getDisplayText (aDisplayLocale))
                                                    .setCtrl (aSelect)
                                                    .setErrorList (aFormErrors.getListOfField (FIELD_HTTP_METHOD)));
     }
-    aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory ("URI to query")
+    aForm.addFormGroup (new BootstrapFormGroup ().setLabelMandatory (EText.MSG_URI.getDisplayText (aDisplayLocale))
                                                  .setCtrl (new HCEdit (new RequestField (FIELD_URI)))
-                                                 .setHelpText (new HCTextNode ("The URI to query. Must start with "),
+                                                 .setHelpText (new HCTextNode (EText.MSG_URI_HELP_1.getDisplayText (aDisplayLocale)),
                                                                code ("http://"),
-                                                               new HCTextNode (" or "),
+                                                               new HCTextNode (EText.MSG_URI_HELP_2.getDisplayText (aDisplayLocale)),
                                                                code ("https://"),
-                                                               new HCTextNode ("."))
+                                                               new HCTextNode (EText.MSG_URI_HELP_3.getDisplayText (aDisplayLocale)))
                                                  .setErrorList (aFormErrors.getListOfField (FIELD_URI)));
     aForm.addChild (new HCHiddenField (CPageParam.PARAM_ACTION, CPageParam.ACTION_PERFORM));
-    aForm.addChild (new BootstrapSubmitButton ().addChild ("Query now"));
+    aForm.addChild (new BootstrapSubmitButton ().addChild (EText.MSG_BUTTON_QUERY.getDisplayText (aDisplayLocale)));
   }
 }

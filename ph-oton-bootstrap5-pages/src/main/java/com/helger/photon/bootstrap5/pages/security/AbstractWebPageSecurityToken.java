@@ -73,7 +73,7 @@ public abstract class AbstractWebPageSecurityToken <DATATYPE extends IHasID <Str
     ERR_TOKEN_STRING_IN_USE ("Das Zugriffs-Token ist bereits vergeben und kann nicht nochmal vergeben werden.",
                              "The access token is already in use and cannot be assigned again."),
     LABEL_REASON ("Begründung", "Reason"),
-    ERR_REASON_EMPTY ("Es muss eine Bgründung angegeben werden!", "A reason must be provided!"),
+    ERR_REASON_EMPTY ("Es muss eine Begründung angegeben werden!", "A reason must be provided!"),
     REVOKE_AND_CREATE_NEW_ACCESS_TOKEN_SUCCESS ("Das alte Zugriffs-Token von ''{0}'' wurde widerrufen und ein Neues wurde erfolgreich erstellt.",
                                                 "The old access token of ''{0}'' was revoked and a new access token was successfully created."),
     REVOKE_AND_CREATE_NEW_ACCESS_TOKEN_HEADER ("Das alte Zugriffs-Token von ''{0}'' widerrufen und ein Neues erstellen",
@@ -164,8 +164,8 @@ public abstract class AbstractWebPageSecurityToken <DATATYPE extends IHasID <Str
                                                                                                PDTToString.getAsString (aToken.getNotBefore (),
                                                                                                                         aDisplayLocale))));
       if (aToken.getNotAfter () != null)
-        aItem.addChild (new HCDiv ().addChild (EBaseText.SHOW_NOT_BEFORE.getDisplayTextWithArgs (aDisplayLocale,
-                                                                                                 PDTToString.getAsString (aToken.getNotAfter (),
+        aItem.addChild (new HCDiv ().addChild (EBaseText.SHOW_NOT_AFTER.getDisplayTextWithArgs (aDisplayLocale,
+                                                                                                PDTToString.getAsString (aToken.getNotAfter (),
                                                                                                                           aDisplayLocale))));
       aAT.addItem (aItem);
     }
