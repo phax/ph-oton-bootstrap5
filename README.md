@@ -98,10 +98,11 @@ Licensed under the Apache License, Version 2.0.
 
 ## News and Noteworthy
 
-v1.0.6 - work in progress
+v1.1.0 - work in progress
 * Requires at least ph-commons 12.9.2
 * Requires ph-oton 10.10.1
-* Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs. The preview is rendered on the server via a POST to a configurable URL, without storing the text
+* Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs.
+  The preview is rendered on the server via a POST to a configurable URL, without storing the text
 * `BasePageSettingsSystemMessage` now uses `BootstrapMarkdownEditor`, so the edited system message can be previewed with the selected type and the configured formatter before saving
 * Added the new class `CPhotonBootstrap5Version` in `ph-oton-bootstrap5` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-oton-bootstrap5-version.properties`
 * Added English and German help texts for all admin pages created by `BootstrapPagesMenuConfigurator`, at `photon/bootstrap5/help/{language}/{pageID}.md` in `ph-oton-bootstrap5-pages`.
