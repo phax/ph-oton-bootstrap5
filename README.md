@@ -98,7 +98,7 @@ Licensed under the Apache License, Version 2.0.
 
 ## News and Noteworthy
 
-v1.1.0 - work in progress
+v1.1.0 - 2026-12-18
 * Requires at least ph-commons 12.9.2
 * Requires ph-oton 10.10.1
 * Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs.
@@ -119,9 +119,11 @@ v1.1.0 - work in progress
 * Fixed the labels "Trigger key" and "Verhalten bei Aussetzern:" of `BasePageAppInfoScheduler`
 * `BootstrapWebPageHelpRenderer` now shows the help box initially collapsed by default (new constant `DEFAULT_EXPANDED`); use `setExpandedPredicate` to change it
 * Renamed `BootstrapDisplayBuilder`, `BootstrapSpacingBuilder` and `BootstrapBorderBuilder` to `BootstrapDisplaySpec`, `BootstrapSpacingSpec` and `BootstrapBorderSpec`, as they are mutable CSS class specifications and not builders.
-  The old classes remain as deprecated subclasses. `BootstrapSpacingBuilder.createMarginBuilder ()` and `createPaddingBuilder ()` are replaced by `BootstrapSpacingSpec.createMargin ()` and `createPadding ()`.
+  The old classes remain as deprecated subclasses.
+  `BootstrapSpacingBuilder.createMarginBuilder ()` and `createPaddingBuilder ()` are replaced by `BootstrapSpacingSpec.createMargin ()` and `createPadding ()`.
   `AbstractBootstrapDiv.getPadding ()`, `getMargin ()`, `getDisplay ()` and `getBorder ()` now return the new types
-* Added `EBootstrapSpacingSideType.START` and `END`. `LEFT` and `RIGHT` are deprecated and now create the Bootstrap 5 classes `ms-*`/`me-*`/`ps-*`/`pe-*` instead of the Bootstrap 4 classes `ml-*`/`mr-*`/`pl-*`/`pr-*`, which no longer exist
+* Added `EBootstrapSpacingSideType.START` and `END`.
+  `LEFT` and `RIGHT` are deprecated and now create the Bootstrap 5 classes `ms-*`/`me-*`/`ps-*`/`pe-*` instead of the Bootstrap 4 classes `ml-*`/`mr-*`/`pl-*`/`pr-*`, which no longer exist
 * All public classes now declare their thread-safety with `@Immutable`, `@ThreadSafe` or `@NotThreadSafe`
 * `BootstrapCustomConfig.getAllBootstrapCSS ()`, `getAllBootstrapJS ()` and `BootstrapSecurityUI.createPasswordConstraintTip (...)` are now annotated with `@ReturnsMutableCopy`
 
