@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
@@ -44,6 +45,7 @@ import com.helger.text.util.TextHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapFileUpload extends AbstractHCDiv <BootstrapFileUpload>
 {
   @Translatable

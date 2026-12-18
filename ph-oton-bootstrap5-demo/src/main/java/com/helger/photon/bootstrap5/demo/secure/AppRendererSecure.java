@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.jquery.JQueryAjaxBuilder;
 import com.helger.html.jscode.JSAnonymousFunction;
@@ -64,6 +65,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AppRendererSecure
 {
   private AppRendererSecure ()

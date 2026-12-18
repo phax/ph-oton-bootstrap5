@@ -21,6 +21,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.html.hc.html.forms.EHCInputType;
 import com.helger.html.hc.html.forms.HCInput;
@@ -34,6 +35,7 @@ import com.helger.photon.bootstrap5.uictrls.datetimepicker.BootstrapDateTimePick
 import com.helger.photon.uicore.html.formlabel.HCFormLabel;
 import com.helger.photon.uicore.page.WebPageExecutionContext;
 
+@NotThreadSafe
 public class PagePublicDateTimePicker extends AbstractAppWebPage
 {
   public PagePublicDateTimePicker (final String sID)

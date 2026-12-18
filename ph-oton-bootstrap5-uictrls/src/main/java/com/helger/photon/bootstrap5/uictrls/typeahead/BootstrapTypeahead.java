@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.request.IHCRequestField;
 import com.helger.photon.app.html.PhotonCSS;
@@ -33,6 +34,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapTypeahead extends TypeaheadEdit
 {
   public BootstrapTypeahead (@NonNull final IHCRequestField aRFEdit,

@@ -16,9 +16,11 @@
  */
 package com.helger.photon.bootstrap5.demo.app.ui;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.demo.app.CApp;
 import com.helger.photon.bootstrap5.uictrls.ext.BootstrapLoginManager;
 
+@NotThreadSafe
 public final class DemoLoginManager extends BootstrapLoginManager
 {
   public DemoLoginManager ()

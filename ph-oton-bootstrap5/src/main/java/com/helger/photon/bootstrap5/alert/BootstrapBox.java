@@ -18,11 +18,14 @@ package com.helger.photon.bootstrap5.alert;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Generic Bootstrap 5 box with a custom alert type.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapBox extends AbstractBootstrapAlert <BootstrapBox>
 {
   public BootstrapBox (@NonNull final EBootstrapAlertType eType)

@@ -26,9 +26,9 @@ import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.grouping.AbstractHCDiv;
-import com.helger.photon.bootstrap5.utils.BootstrapBorderBuilder;
-import com.helger.photon.bootstrap5.utils.BootstrapDisplayBuilder;
-import com.helger.photon.bootstrap5.utils.BootstrapSpacingBuilder;
+import com.helger.photon.bootstrap5.utils.BootstrapBorderSpec;
+import com.helger.photon.bootstrap5.utils.BootstrapDisplaySpec;
+import com.helger.photon.bootstrap5.utils.BootstrapSpacingSpec;
 import com.helger.photon.bootstrap5.utils.EBootstrapBackgroundType;
 import com.helger.photon.bootstrap5.utils.EBootstrapTextAlignType;
 
@@ -43,10 +43,10 @@ import com.helger.photon.bootstrap5.utils.EBootstrapTextAlignType;
 public abstract class AbstractBootstrapDiv <IMPLTYPE extends AbstractBootstrapDiv <IMPLTYPE>> extends
                                            AbstractHCDiv <IMPLTYPE>
 {
-  private BootstrapSpacingBuilder m_aPadding;
-  private BootstrapSpacingBuilder m_aMargin;
-  private BootstrapDisplayBuilder m_aDisplay;
-  private BootstrapBorderBuilder m_aBorder;
+  private BootstrapSpacingSpec m_aPadding;
+  private BootstrapSpacingSpec m_aMargin;
+  private BootstrapDisplaySpec m_aDisplay;
+  private BootstrapBorderSpec m_aBorder;
   private EBootstrapTextAlignType m_eTextAlign;
   private EBootstrapBackgroundType m_eBackground;
 
@@ -54,52 +54,52 @@ public abstract class AbstractBootstrapDiv <IMPLTYPE extends AbstractBootstrapDi
   {}
 
   @Nullable
-  public final BootstrapSpacingBuilder getPadding ()
+  public final BootstrapSpacingSpec getPadding ()
   {
     return m_aPadding;
   }
 
   @NonNull
-  public final IMPLTYPE setPadding (@Nullable final BootstrapSpacingBuilder aPadding)
+  public final IMPLTYPE setPadding (@Nullable final BootstrapSpacingSpec aPadding)
   {
     m_aPadding = aPadding;
     return thisAsT ();
   }
 
   @Nullable
-  public final BootstrapSpacingBuilder getMargin ()
+  public final BootstrapSpacingSpec getMargin ()
   {
     return m_aMargin;
   }
 
   @NonNull
-  public final IMPLTYPE setMargin (@Nullable final BootstrapSpacingBuilder aMargin)
+  public final IMPLTYPE setMargin (@Nullable final BootstrapSpacingSpec aMargin)
   {
     m_aMargin = aMargin;
     return thisAsT ();
   }
 
   @Nullable
-  public final BootstrapDisplayBuilder getDisplay ()
+  public final BootstrapDisplaySpec getDisplay ()
   {
     return m_aDisplay;
   }
 
   @NonNull
-  public final IMPLTYPE setDisplay (@Nullable final BootstrapDisplayBuilder aDisplay)
+  public final IMPLTYPE setDisplay (@Nullable final BootstrapDisplaySpec aDisplay)
   {
     m_aDisplay = aDisplay;
     return thisAsT ();
   }
 
   @Nullable
-  public final BootstrapBorderBuilder getBorder ()
+  public final BootstrapBorderSpec getBorder ()
   {
     return m_aBorder;
   }
 
   @NonNull
-  public final IMPLTYPE setBorder (@Nullable final BootstrapBorderBuilder aBorder)
+  public final IMPLTYPE setBorder (@Nullable final BootstrapBorderSpec aBorder)
   {
     m_aBorder = aBorder;
     return thisAsT ();

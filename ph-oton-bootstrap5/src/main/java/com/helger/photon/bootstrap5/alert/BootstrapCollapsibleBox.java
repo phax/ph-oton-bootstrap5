@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.alert;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
 import com.helger.html.hc.IHCNode;
@@ -37,6 +38,7 @@ import com.helger.photon.bootstrap5.utils.BootstrapCollapseHelper;
  * @author Philip Helger
  * @since 1.1.0
  */
+@NotThreadSafe
 public class BootstrapCollapsibleBox extends AbstractBootstrapAlert <BootstrapCollapsibleBox>
 {
   /** The button in the header, that toggles the body */

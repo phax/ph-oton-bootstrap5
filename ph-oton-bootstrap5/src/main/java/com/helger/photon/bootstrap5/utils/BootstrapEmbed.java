@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.utils;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -31,6 +32,7 @@ import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapEmbed extends AbstractBootstrapDiv <BootstrapEmbed>
 {
   private EBootstrapRatio m_eRatio;

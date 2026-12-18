@@ -118,6 +118,12 @@ v1.1.0 - work in progress
 * `BasePageSecurityUserManagement` now checks the email address for uniqueness against the email addresses of other users (ignoring case), checks the length of the email address against `IUser.EMAIL_ADDRESS_MAX_LENGTH`, and checks that a separate user name is not used by another user
 * Fixed the labels "Trigger key" and "Verhalten bei Aussetzern:" of `BasePageAppInfoScheduler`
 * `BootstrapWebPageHelpRenderer` now shows the help box initially collapsed by default (new constant `DEFAULT_EXPANDED`); use `setExpandedPredicate` to change it
+* Renamed `BootstrapDisplayBuilder`, `BootstrapSpacingBuilder` and `BootstrapBorderBuilder` to `BootstrapDisplaySpec`, `BootstrapSpacingSpec` and `BootstrapBorderSpec`, as they are mutable CSS class specifications and not builders.
+  The old classes remain as deprecated subclasses. `BootstrapSpacingBuilder.createMarginBuilder ()` and `createPaddingBuilder ()` are replaced by `BootstrapSpacingSpec.createMargin ()` and `createPadding ()`.
+  `AbstractBootstrapDiv.getPadding ()`, `getMargin ()`, `getDisplay ()` and `getBorder ()` now return the new types
+* Added `EBootstrapSpacingSideType.START` and `END`. `LEFT` and `RIGHT` are deprecated and now create the Bootstrap 5 classes `ms-*`/`me-*`/`ps-*`/`pe-*` instead of the Bootstrap 4 classes `ml-*`/`mr-*`/`pl-*`/`pr-*`, which no longer exist
+* All public classes now declare their thread-safety with `@Immutable`, `@ThreadSafe` or `@NotThreadSafe`
+* `BootstrapCustomConfig.getAllBootstrapCSS ()`, `getAllBootstrapJS ()` and `BootstrapSecurityUI.createPasswordConstraintTip (...)` are now annotated with `@ReturnsMutableCopy`
 
 v1.0.5 - 2026-12-09
 * Requires ph-oton 10.10.0

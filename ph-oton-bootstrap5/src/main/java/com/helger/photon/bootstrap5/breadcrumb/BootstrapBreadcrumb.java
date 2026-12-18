@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.breadcrumb;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
@@ -28,6 +29,7 @@ import com.helger.html.hc.html.sections.AbstractHCNav;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapBreadcrumb extends AbstractHCNav <BootstrapBreadcrumb>
 {
   private final BootstrapBreadcrumbList m_aList;

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.uictrls.prism;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.photon.app.html.PhotonCSS;
 import com.helger.photon.uictrls.EUICtrlsCSSPathProvider;
@@ -30,6 +31,7 @@ import com.helger.photon.uictrls.prism.HCPrismJS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapPrismJS extends HCPrismJS
 {
   public BootstrapPrismJS (@NonNull final EPrismLanguage eLanguage)

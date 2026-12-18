@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.EHTMLRole;
@@ -36,6 +37,7 @@ import com.helger.photon.uicore.icon.IIcon;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapLinkButton extends AbstractHCA <BootstrapLinkButton>
 {
   private EBootstrapButtonType m_eButtonType = EBootstrapButtonType.DEFAULT;

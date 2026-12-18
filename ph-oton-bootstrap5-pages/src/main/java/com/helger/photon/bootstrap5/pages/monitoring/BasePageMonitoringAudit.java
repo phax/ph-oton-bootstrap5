@@ -90,6 +90,7 @@ import com.helger.url.SimpleURL;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public class BasePageMonitoringAudit <WPECTYPE extends IWebPageExecutionContext> extends
                                      AbstractBootstrapWebPage <WPECTYPE>
 {

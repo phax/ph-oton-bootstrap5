@@ -20,6 +20,7 @@ import java.util.function.BiFunction;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCNode;
@@ -51,6 +52,7 @@ import com.helger.xservlet.forcedredirect.ForcedRedirectManager;
  * @author Philip Helger
  * @since 8.1.2
  */
+@Immutable
 public final class BootstrapPageRenderer
 {
   private BootstrapPageRenderer ()

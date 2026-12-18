@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.card;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -30,6 +31,7 @@ import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapCard extends AbstractBootstrapDiv <BootstrapCard>
 {
   public BootstrapCard ()

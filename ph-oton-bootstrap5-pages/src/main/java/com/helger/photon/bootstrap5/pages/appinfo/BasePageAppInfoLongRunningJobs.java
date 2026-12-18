@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.compare.ESortOrder;
@@ -82,6 +83,7 @@ import com.helger.url.ISimpleURL;
  *        Web page execution context type
  * @since 0.9.3
  */
+@NotThreadSafe
 public class BasePageAppInfoLongRunningJobs <WPECTYPE extends IWebPageExecutionContext> extends
                                             AbstractBootstrapWebPageForm <LongRunningJobData, WPECTYPE>
 {

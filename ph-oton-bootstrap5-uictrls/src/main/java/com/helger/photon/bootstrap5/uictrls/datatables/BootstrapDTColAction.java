@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCNode;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.core.EPhotonCoreText;
@@ -32,6 +33,7 @@ import com.helger.photon.uictrls.datatables.column.DTCol;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapDTColAction extends DTCol
 {
   private void _init ()

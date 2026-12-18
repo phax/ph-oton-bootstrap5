@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.nav;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
@@ -27,6 +28,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.url.ISimpleURL;
 import com.helger.url.SimpleURL;
 
+@NotThreadSafe
 public class BootstrapNavLink extends AbstractHCA <BootstrapNavLink>
 {
   private static final ISimpleURL DEFAULT_HREF = new SimpleURL ("#");

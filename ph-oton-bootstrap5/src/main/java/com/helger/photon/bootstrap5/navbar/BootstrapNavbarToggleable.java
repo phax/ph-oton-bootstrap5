@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.navbar;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
@@ -29,6 +30,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapNavbarToggleable extends AbstractHCDiv <BootstrapNavbarToggleable>
 {
   public BootstrapNavbarToggleable ()

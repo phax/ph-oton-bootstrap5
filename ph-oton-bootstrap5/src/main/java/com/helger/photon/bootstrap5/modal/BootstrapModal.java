@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.EHTMLRole;
 import com.helger.html.hc.IHCConversionSettingsToNode;
@@ -37,6 +38,7 @@ import com.helger.html.jscode.html.JSHtml;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.utils.BootstrapCloseIcon;
 
+@NotThreadSafe
 public class BootstrapModal extends AbstractHCDiv <BootstrapModal>
 {
   /**

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.html.hc.HCHelper;
 import com.helger.html.hc.impl.HCNodeList;
@@ -52,6 +53,7 @@ import com.helger.text.util.TextHelper;
  * @param <WPECTYPE>
  *        Web Page Execution Context type
  */
+@NotThreadSafe
 public class BasePageAppInfoConfigurationFiles <WPECTYPE extends IWebPageExecutionContext> extends
                                                AbstractBootstrapWebPage <WPECTYPE>
 {

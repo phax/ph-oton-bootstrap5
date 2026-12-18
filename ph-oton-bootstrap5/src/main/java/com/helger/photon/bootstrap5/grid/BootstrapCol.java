@@ -19,11 +19,13 @@ package com.helger.photon.bootstrap5.grid;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
 
+@NotThreadSafe
 public class BootstrapCol extends AbstractBootstrapDiv <BootstrapCol>
 {
   private EBootstrapColOrder m_eOrder;

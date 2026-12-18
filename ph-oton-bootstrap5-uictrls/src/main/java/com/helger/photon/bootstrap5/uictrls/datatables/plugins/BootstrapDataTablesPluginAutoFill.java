@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.uictrls.datatables.plugins;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.photon.app.html.PhotonCSS;
 import com.helger.photon.app.html.PhotonJS;
@@ -24,6 +25,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesB5JSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesCSSPathProvider;
 import com.helger.photon.uictrls.datatables.plugins.DataTablesPluginAutoFill;
 
+@NotThreadSafe
 public class BootstrapDataTablesPluginAutoFill extends DataTablesPluginAutoFill
 {
   @Override

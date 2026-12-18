@@ -18,12 +18,14 @@ package com.helger.photon.bootstrap5.utils;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.grouping.AbstractHCBlockQuote;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 
+@NotThreadSafe
 public class BootstrapBlockquote extends AbstractHCBlockQuote <BootstrapBlockquote>
 {
   public BootstrapBlockquote ()

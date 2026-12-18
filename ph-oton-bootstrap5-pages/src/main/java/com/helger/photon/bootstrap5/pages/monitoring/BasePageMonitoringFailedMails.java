@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.email.IEmailAddress;
@@ -85,6 +86,7 @@ import com.helger.url.ISimpleURL;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public class BasePageMonitoringFailedMails <WPECTYPE extends IWebPageExecutionContext> extends
                                            AbstractBootstrapWebPageForm <FailedMailData, WPECTYPE>
 {

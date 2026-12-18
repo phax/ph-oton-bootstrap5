@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.demo.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.csp.ECSPMode;
 import com.helger.photon.app.html.IHTMLProvider;
 import com.helger.photon.bootstrap5.demo.app.ui.AppLayoutHTMLProvider;
@@ -23,6 +24,7 @@ import com.helger.photon.bootstrap5.demo.pub.AppRendererPublic;
 import com.helger.photon.core.servlet.AbstractPublicApplicationServlet;
 import com.helger.web.scope.IRequestWebScopeWithoutResponse;
 
+@NotThreadSafe
 public class PublicApplicationServlet extends AbstractPublicApplicationServlet
 {
   public PublicApplicationServlet ()

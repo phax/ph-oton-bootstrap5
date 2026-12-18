@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.uictrls.datatables.plugins;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.html.hc.IHCConversionSettingsToNode;
@@ -31,6 +32,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesB5JSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesCSSPathProvider;
 import com.helger.photon.uictrls.datatables.plugins.DataTablesPluginButtons;
 
+@NotThreadSafe
 public class BootstrapDataTablesPluginButtons extends DataTablesPluginButtons
 {
   @Override

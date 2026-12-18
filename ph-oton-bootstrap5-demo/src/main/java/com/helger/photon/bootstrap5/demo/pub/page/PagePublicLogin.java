@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.demo.app.CApp;
@@ -28,6 +29,7 @@ import com.helger.photon.bootstrap5.demo.app.ui.AppCommonUI;
 import com.helger.photon.bootstrap5.form.EBootstrapFormType;
 import com.helger.photon.uicore.page.WebPageExecutionContext;
 
+@NotThreadSafe
 public final class PagePublicLogin extends AbstractAppWebPage
 {
   public PagePublicLogin (@NonNull @Nonempty final String sID)

@@ -89,6 +89,7 @@ import com.helger.url.SimpleURL;
  *        Web Page Execution Context type
  * @since 8.2.3
  */
+@NotThreadSafe
 public class BasePageUtilsHttpClient <WPECTYPE extends IWebPageExecutionContext> extends
                                      AbstractBootstrapWebPage <WPECTYPE>
 {

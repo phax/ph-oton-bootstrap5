@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.lang.clazz.FactoryNewInstance;
 import com.helger.collection.commons.ICommonsMap;
@@ -50,6 +51,7 @@ import com.helger.photon.core.menu.ui.MenuRendererCallback;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BootstrapMenuItemRenderer extends AbstractMenuItemRenderer <HCUL>
 {
   private static final ICSSClassProvider CSS_CLASS_SEPARATOR = DefaultCSSClassProvider.create ("menu-separator");

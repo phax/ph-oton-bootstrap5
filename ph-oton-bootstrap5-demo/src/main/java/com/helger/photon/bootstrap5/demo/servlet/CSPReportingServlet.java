@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.demo.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.core.servlet.CSPReportingXServletHandler;
 import com.helger.xservlet.AbstractXServlet;
@@ -25,6 +26,7 @@ import com.helger.xservlet.AbstractXServlet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSPReportingServlet extends AbstractXServlet
 {
   public static final String SERVLET_DEFAULT_NAME = "cspreporting";

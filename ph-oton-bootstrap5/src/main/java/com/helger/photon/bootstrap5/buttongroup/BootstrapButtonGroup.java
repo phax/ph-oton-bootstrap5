@@ -18,9 +18,11 @@ package com.helger.photon.bootstrap5.buttongroup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLRole;
 import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
 
+@NotThreadSafe
 public class BootstrapButtonGroup extends AbstractBootstrapDiv <BootstrapButtonGroup>
 {
   private final EBootstrapButtonGroupType m_eType;

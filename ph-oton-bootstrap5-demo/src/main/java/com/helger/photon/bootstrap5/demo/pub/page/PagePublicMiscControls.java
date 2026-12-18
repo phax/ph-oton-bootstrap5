@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.css.property.CCSSProperties;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.forms.HCEdit;
@@ -84,6 +85,7 @@ import com.helger.url.SimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PagePublicMiscControls extends AbstractAppWebPage
 {
   public PagePublicMiscControls (final String sID)

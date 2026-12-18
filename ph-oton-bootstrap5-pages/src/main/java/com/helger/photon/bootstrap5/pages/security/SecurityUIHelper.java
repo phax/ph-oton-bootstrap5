@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.pages.security;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCNode;
@@ -25,6 +26,7 @@ import com.helger.html.hc.html.textlevel.HCCode;
 import com.helger.photon.security.user.IUser;
 import com.helger.photon.uicore.css.CUICoreCSS;
 
+@Immutable
 public final class SecurityUIHelper
 {
   @PresentForCodeCoverage

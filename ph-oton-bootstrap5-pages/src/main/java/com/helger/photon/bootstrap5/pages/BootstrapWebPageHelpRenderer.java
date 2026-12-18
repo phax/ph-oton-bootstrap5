@@ -22,6 +22,7 @@ import java.util.function.Supplier;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.textlevel.HCSpan;
@@ -42,6 +43,7 @@ import com.helger.photon.uicore.page.help.WebPageHelpSettings;
  * @author Philip Helger
  * @since 1.1.0
  */
+@NotThreadSafe
 public class BootstrapWebPageHelpRenderer implements IWebPageHelpRenderer
 {
   public static final EBootstrapAlertType DEFAULT_ALERT_TYPE = EBootstrapAlertType.INFO;

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.uictrls.ext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
@@ -42,6 +43,7 @@ import com.helger.url.SimpleURL;
  * @author Philip Helger
  * @since 8.1.2
  */
+@NotThreadSafe
 public class BootstrapCardCollapsible extends AbstractBootstrapDiv <BootstrapCardCollapsible>
 {
   public static final ICSSClassProvider CSS_CLASS_CARD_COLLAPSIBLE = DefaultCSSClassProvider.create ("card-collapsible");

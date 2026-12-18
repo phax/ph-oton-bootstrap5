@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.modal;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.utils.BootstrapCloseIcon;
 
 /**
@@ -24,6 +25,7 @@ import com.helger.photon.bootstrap5.utils.BootstrapCloseIcon;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapModalCloseButton extends BootstrapCloseIcon
 {
   public BootstrapModalCloseButton ()

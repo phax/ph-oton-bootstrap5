@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.enforce.ValueEnforcer;
@@ -54,6 +55,7 @@ import com.helger.text.util.TextHelper;
  * @param <WPECTYPE>
  *        Web Page Execution Context type
  */
+@NotThreadSafe
 public class BasePageMonitoringSystemMigrations <WPECTYPE extends IWebPageExecutionContext> extends
                                                 AbstractBootstrapWebPage <WPECTYPE>
 {

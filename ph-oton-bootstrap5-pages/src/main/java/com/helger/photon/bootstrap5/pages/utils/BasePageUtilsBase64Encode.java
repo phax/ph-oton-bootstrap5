@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.charset.EUnicodeBOM;
@@ -70,6 +71,7 @@ import com.helger.web.scope.singleton.AbstractSessionWebSingleton;
  *        Web Page Execution Context type
  * @since 8.3.2
  */
+@NotThreadSafe
 public class BasePageUtilsBase64Encode <WPECTYPE extends IWebPageExecutionContext> extends
                                        AbstractBootstrapWebPage <WPECTYPE>
 {

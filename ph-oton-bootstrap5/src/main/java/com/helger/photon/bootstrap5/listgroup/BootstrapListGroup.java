@@ -18,10 +18,12 @@ package com.helger.photon.bootstrap5.listgroup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.grouping.AbstractHCUL;
 import com.helger.html.hc.html.grouping.HCLI;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 
+@NotThreadSafe
 public class BootstrapListGroup extends AbstractHCUL <BootstrapListGroup>
 {
   public BootstrapListGroup ()

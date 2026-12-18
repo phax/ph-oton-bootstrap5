@@ -16,9 +16,11 @@
  */
 package com.helger.photon.bootstrap5.form;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
 
+@NotThreadSafe
 public class BootstrapValidFeedback extends AbstractBootstrapDiv <BootstrapValidFeedback>
 {
   public BootstrapValidFeedback ()

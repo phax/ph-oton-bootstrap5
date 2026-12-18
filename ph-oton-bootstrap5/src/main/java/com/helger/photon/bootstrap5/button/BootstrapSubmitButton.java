@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.button;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.forms.EHCButtonType;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.html.hc.html.forms.EHCButtonType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapSubmitButton extends BootstrapButton
 {
   private void _init ()

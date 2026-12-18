@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.dropdown;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.EHTMLRole;
 import com.helger.html.hc.IHCConversionSettingsToNode;
@@ -36,6 +37,7 @@ import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonGroup;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapDropdownMenu extends AbstractHCUL <BootstrapDropdownMenu>
 {
   /**

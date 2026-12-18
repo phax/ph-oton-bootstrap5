@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.CGlobal;
 import com.helger.base.compare.ESortOrder;
@@ -71,6 +72,7 @@ import com.helger.xml.util.statistics.StatisticsExporter;
  * @param <WPECTYPE>
  *        Web Page Execution Context type
  */
+@NotThreadSafe
 public class BasePageMonitoringStatistics <WPECTYPE extends IWebPageExecutionContext> extends
                                           AbstractBootstrapWebPage <WPECTYPE>
 {

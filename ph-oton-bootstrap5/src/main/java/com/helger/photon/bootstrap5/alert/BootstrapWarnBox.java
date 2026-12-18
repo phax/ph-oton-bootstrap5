@@ -16,11 +16,14 @@
  */
 package com.helger.photon.bootstrap5.alert;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Bootstrap warning box
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapWarnBox extends AbstractBootstrapAlert <BootstrapWarnBox>
 {
   public BootstrapWarnBox ()

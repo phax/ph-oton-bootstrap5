@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.state.EChange;
@@ -56,6 +57,7 @@ import com.helger.text.display.IHasDisplayTextWithArgs;
 import com.helger.text.resolve.DefaultTextResolver;
 import com.helger.text.util.TextHelper;
 
+@NotThreadSafe
 public class BasePageSettingsSystemMessage <WPECTYPE extends IWebPageExecutionContext> extends
                                            AbstractBootstrapWebPage <WPECTYPE>
 {

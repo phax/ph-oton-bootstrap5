@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.table;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.tabular.AbstractHCTable;
 import com.helger.html.hc.html.tabular.IHCCol;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
@@ -30,6 +31,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  * @param <IMPLTYPE>
  *        Implementation type
  */
+@NotThreadSafe
 public abstract class AbstractBootstrapTable <IMPLTYPE extends AbstractHCTable <IMPLTYPE>> extends
                                              AbstractHCTable <IMPLTYPE>
 {

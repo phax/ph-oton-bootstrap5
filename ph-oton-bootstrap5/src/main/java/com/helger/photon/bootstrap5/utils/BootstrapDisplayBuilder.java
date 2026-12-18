@@ -16,12 +16,9 @@
  */
 package com.helger.photon.bootstrap5.utils;
 
-import java.io.Serializable;
-
 import org.jspecify.annotations.NonNull;
 
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.html.css.ICSSClassProvider;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.grid.EBootstrapBreakpoint;
 
 /**
@@ -29,48 +26,28 @@ import com.helger.photon.bootstrap5.grid.EBootstrapBreakpoint;
  * {@link EBootstrapDisplayType}.
  *
  * @author Philip Helger
+ * @deprecated Use {@link BootstrapDisplaySpec} instead
  */
-public class BootstrapDisplayBuilder implements ICSSClassProvider, Serializable
+@NotThreadSafe
+@Deprecated (forRemoval = true, since = "1.1.0")
+public class BootstrapDisplayBuilder extends BootstrapDisplaySpec
 {
-  private EBootstrapBreakpoint m_eGrid = EBootstrapBreakpoint.XS;
-  private EBootstrapDisplayType m_eDisplay = EBootstrapDisplayType.BLOCK;
-
   public BootstrapDisplayBuilder ()
   {}
 
-  /**
-   * Set the grid type. Default is "xs" which means valid for all.
-   *
-   * @param eGrid
-   *        Grid type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapDisplayBuilder grid (@NonNull final EBootstrapBreakpoint eGrid)
   {
-    ValueEnforcer.notNull (eGrid, "GridType");
-    m_eGrid = eGrid;
+    super.grid (eGrid);
     return this;
   }
 
-  /**
-   * Set the display type. Default is "block".
-   *
-   * @param eDisplay
-   *        Display type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapDisplayBuilder display (@NonNull final EBootstrapDisplayType eDisplay)
   {
-    ValueEnforcer.notNull (eDisplay, "eDisplay");
-    m_eDisplay = eDisplay;
+    super.display (eDisplay);
     return this;
-  }
-
-  @NonNull
-  public String getCSSClass ()
-  {
-    return "d" + m_eGrid.getCSSClassNamePart () + "-" + m_eDisplay.getCSSClassNamePart ();
   }
 }

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -68,6 +69,7 @@ public final class BootstrapCustomConfig
 
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   public static ICommonsList <ICSSPathProvider> getAllBootstrapCSS ()
   {
     return RW_LOCK.readLockedGet (CSS::getClone);
@@ -82,6 +84,7 @@ public final class BootstrapCustomConfig
 
   @NonNull
   @Nonempty
+  @ReturnsMutableCopy
   public static ICommonsList <IJSPathProvider> getAllBootstrapJS ()
   {
     return RW_LOCK.readLockedGet (JS::getClone);

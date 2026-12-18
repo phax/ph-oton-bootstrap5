@@ -20,6 +20,7 @@ import java.util.Locale;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.grouping.HCLI;
 import com.helger.photon.core.execcontext.ISimpleWebExecutionContext;
@@ -30,6 +31,7 @@ import com.helger.photon.core.menu.IMenuSeparator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BootstrapMenuItemRendererHorz extends BootstrapMenuItemRenderer
 {
   public BootstrapMenuItemRendererHorz (@NonNull final Locale aContentLocale)

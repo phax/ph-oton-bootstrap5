@@ -20,6 +20,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.photon.bootstrap5.stub.init.PhotonStubInitializer;
 
 import jakarta.servlet.ServletContextEvent;
@@ -30,6 +31,7 @@ import jakarta.servlet.ServletContextListener;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PhotonStubServletContextListener implements ServletContextListener
 {
   private static final AtomicBoolean INITIALIZED = new AtomicBoolean (false);

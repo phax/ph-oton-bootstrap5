@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.name.IHasDisplayName;
 import com.helger.base.thirdparty.IThirdPartyModule;
@@ -50,6 +51,7 @@ import com.helger.url.SimpleURL;
  * @param <WPECTYPE>
  *        Web Page Execution Context type
  */
+@NotThreadSafe
 public class BasePageSysInfoThirdPartyLibraries <WPECTYPE extends IWebPageExecutionContext> extends
                                                 AbstractBootstrapWebPage <WPECTYPE>
 {

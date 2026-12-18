@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.ext.HCExtHelper;
@@ -46,6 +47,7 @@ public final class BootstrapSecurityUI
    * @return <code>null</code> if not special constraints are defined.
    */
   @Nullable
+  @ReturnsMutableCopy
   public static ICommonsList <IHCNode> createPasswordConstraintTip (@NonNull final Locale aDisplayLocale)
   {
     final ICommonsList <String> aTexts = GlobalPasswordSettings.getPasswordConstraintList ()

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.demo.app;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.config.ConfigFactory;
@@ -31,6 +32,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class AppSettings extends AbstractGlobalSingleton
 {
   @Deprecated (forRemoval = false)

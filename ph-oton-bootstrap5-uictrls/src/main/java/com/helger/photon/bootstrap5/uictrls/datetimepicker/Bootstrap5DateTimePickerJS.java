@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.uictrls.datetimepicker;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.html.annotation.OutOfBandNode;
 import com.helger.html.hc.html.script.AbstractHCScriptInline;
@@ -29,6 +30,7 @@ import com.helger.html.hc.special.SpecialNodeListModifier;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 @OutOfBandNode
 @SpecialNodeListModifier (Bootstrap5DateTimePickerSpecialNodeListModifier.class)
 public class Bootstrap5DateTimePickerJS extends AbstractHCScriptInline <Bootstrap5DateTimePickerJS>

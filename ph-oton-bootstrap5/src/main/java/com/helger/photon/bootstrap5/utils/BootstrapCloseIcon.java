@@ -16,9 +16,11 @@
  */
 package com.helger.photon.bootstrap5.utils;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.forms.AbstractHCButton;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 
+@NotThreadSafe
 public class BootstrapCloseIcon extends AbstractHCButton <BootstrapCloseIcon>
 {
   public BootstrapCloseIcon ()

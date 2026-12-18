@@ -16,11 +16,13 @@
  */
 package com.helger.photon.bootstrap5.demo.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.EHttpMethod;
 import com.helger.photon.core.servlet.AbstractPublicApplicationServlet;
 import com.helger.photon.core.servlet.ErrorXServletHandler;
 import com.helger.xservlet.AbstractXServlet;
 
+@NotThreadSafe
 public class AppErrorServlet extends AbstractXServlet
 {
   public AppErrorServlet ()

@@ -20,6 +20,7 @@ import java.util.Set;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.photon.bootstrap5.stub.init.PhotonStubServletInitializer;
 
@@ -32,6 +33,7 @@ import jakarta.servlet.ServletException;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class PhotonStubServletContainerInitializer implements ServletContainerInitializer
 {

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.uictrls.datatables;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.annotation.OutOfBandNode;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.html.tabular.AbstractHCTable;
@@ -32,6 +33,7 @@ import com.helger.photon.uictrls.datatables.EDataTablesB5CSSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesB5JSPathProvider;
 import com.helger.photon.uictrls.datatables.EDataTablesCSSPathProvider;
 
+@NotThreadSafe
 @OutOfBandNode
 public class BootstrapDataTables extends DataTables
 {

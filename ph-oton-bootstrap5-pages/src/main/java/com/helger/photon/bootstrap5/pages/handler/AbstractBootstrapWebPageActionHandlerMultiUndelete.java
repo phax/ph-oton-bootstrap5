@@ -21,6 +21,7 @@ import java.util.function.BiFunction;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.id.IHasID;
 import com.helger.photon.bootstrap5.buttongroup.BootstrapButtonToolbar;
 import com.helger.photon.bootstrap5.form.BootstrapForm;
@@ -28,6 +29,7 @@ import com.helger.photon.bootstrap5.pages.BootstrapWebPageUIHandler;
 import com.helger.photon.uicore.page.IWebPageExecutionContext;
 import com.helger.photon.uicore.page.handler.AbstractWebPageActionHandlerMultiUndelete;
 
+@Immutable
 public abstract class AbstractBootstrapWebPageActionHandlerMultiUndelete <DATATYPE extends IHasID <String>, WPECTYPE extends IWebPageExecutionContext>
                                                                          extends
                                                                          AbstractWebPageActionHandlerMultiUndelete <DATATYPE, WPECTYPE, BootstrapForm, BootstrapButtonToolbar>

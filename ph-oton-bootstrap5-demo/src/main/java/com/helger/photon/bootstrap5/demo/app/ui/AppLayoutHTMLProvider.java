@@ -21,6 +21,7 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.metadata.HCHead;
@@ -40,6 +41,7 @@ import com.helger.xservlet.forcedredirect.ForcedRedirectException;
  *
  * @author Philip Helger
  */
+@Immutable
 public class AppLayoutHTMLProvider extends AbstractSWECHTMLProvider
 {
   private final Function <LayoutExecutionContext, IHCNode> m_aFactory;

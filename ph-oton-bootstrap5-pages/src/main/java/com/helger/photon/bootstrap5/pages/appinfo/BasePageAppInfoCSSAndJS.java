@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.html.hc.config.HCSettings;
 import com.helger.html.hc.html.HC_Target;
@@ -56,6 +57,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *        Web Page Execution Context type
  * @since 0.9.6
  */
+@NotThreadSafe
 public class BasePageAppInfoCSSAndJS <WPECTYPE extends IWebPageExecutionContext> extends
                                      AbstractBootstrapWebPage <WPECTYPE>
 {

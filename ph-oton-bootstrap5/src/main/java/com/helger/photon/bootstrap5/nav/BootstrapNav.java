@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.nav;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -30,6 +31,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapNav extends AbstractHCULBase <BootstrapNav, BootstrapNavItem>
 {
   public static final boolean DEFAULT_FILL = false;

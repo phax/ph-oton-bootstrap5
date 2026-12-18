@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.utils;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLElement;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
@@ -30,6 +31,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapPageHeader extends AbstractHCElementWithChildren <BootstrapPageHeader>
 {
   public static final ICSSClassProvider CSS_CLASS_PAGE_HEADER = DefaultCSSClassProvider.create ("pageheader");

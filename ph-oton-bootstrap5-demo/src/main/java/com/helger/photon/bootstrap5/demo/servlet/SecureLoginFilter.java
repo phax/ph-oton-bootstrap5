@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.demo.servlet;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.state.EContinue;
 import com.helger.photon.bootstrap5.demo.app.CApp;
 import com.helger.photon.bootstrap5.demo.app.ui.DemoLoginManager;
@@ -36,6 +37,7 @@ import jakarta.servlet.http.HttpServletResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class SecureLoginFilter extends AbstractUnifiedResponseFilter
 {
   private DemoLoginManager m_aLogin;

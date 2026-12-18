@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.html.hc.IHCNode;
 import com.helger.photon.bootstrap5.traits.IHCBootstrap5Trait;
@@ -27,6 +28,7 @@ import com.helger.photon.uicore.page.AbstractWebPage;
 import com.helger.photon.uicore.page.IWebPageExecutionContext;
 import com.helger.text.IMultilingualText;
 
+@NotThreadSafe
 public abstract class AbstractBootstrapWebPage <WPECTYPE extends IWebPageExecutionContext> extends
                                                AbstractWebPage <WPECTYPE> implements
                                                IHCBootstrap5Trait

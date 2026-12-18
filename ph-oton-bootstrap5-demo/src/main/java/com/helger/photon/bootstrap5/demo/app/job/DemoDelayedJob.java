@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.quartz.IJobExecutionContext;
@@ -43,6 +44,7 @@ import com.helger.web.scope.util.AbstractScopeAwareJob;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class DemoDelayedJob extends AbstractScopeAwareJob
 {
   /** The number of minutes after application startup at which this job runs */

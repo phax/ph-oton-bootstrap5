@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.collection.commons.CommonsArrayList;
@@ -58,6 +59,7 @@ import com.helger.text.util.TextHelper;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public class BasePageDataLanguages <WPECTYPE extends IWebPageExecutionContext> extends
                                    AbstractBootstrapWebPage <WPECTYPE>
 {

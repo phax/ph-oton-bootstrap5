@@ -16,11 +16,14 @@
  */
 package com.helger.photon.bootstrap5.alert;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Bootstrap success box
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapSuccessBox extends AbstractBootstrapAlert <BootstrapSuccessBox>
 {
   public BootstrapSuccessBox ()

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.nav;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -34,6 +35,7 @@ import com.helger.photon.uicore.html.tabbox.Tab;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapTabBox extends AbstractTabBox <BootstrapTabBox>
 {
   /**

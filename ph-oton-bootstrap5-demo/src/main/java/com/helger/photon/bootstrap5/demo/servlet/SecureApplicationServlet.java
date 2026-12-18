@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.demo.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.http.csp.ECSPMode;
 import com.helger.photon.app.html.IHTMLProvider;
 import com.helger.photon.bootstrap5.demo.app.ui.AppLayoutHTMLProvider;
@@ -28,6 +29,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SecureApplicationServlet extends AbstractSecureApplicationServlet
 {
   public SecureApplicationServlet ()

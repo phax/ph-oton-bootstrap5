@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.datetime.format.PDTToString;
@@ -55,6 +56,7 @@ import com.helger.xservlet.servletstatus.ServletStatusManager;
  * @param <WPECTYPE>
  *        Web page execution context type
  */
+@NotThreadSafe
 public class BasePageAppInfoServletStatus <WPECTYPE extends IWebPageExecutionContext> extends
                                           AbstractBootstrapWebPage <WPECTYPE>
 {

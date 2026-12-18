@@ -16,74 +16,45 @@
  */
 package com.helger.photon.bootstrap5.utils;
 
-import java.io.Serializable;
-
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.html.hc.html.IHCHasCSSClasses;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * Utility class to build border classes.
  *
  * @author Philip Helger
+ * @deprecated Use {@link BootstrapBorderSpec} instead
  */
-public class BootstrapBorderBuilder implements Serializable
+@NotThreadSafe
+@Deprecated (forRemoval = true, since = "1.1.0")
+public class BootstrapBorderBuilder extends BootstrapBorderSpec
 {
-  private EBootstrapBorderType m_eType = EBootstrapBorderType.NONE;
-  private EBootstrapBorderColorType m_eColor = null;
-  private EBootstrapBorderRadiusType m_eRadius = EBootstrapBorderRadiusType.NOT_ROUNDED;
-
   public BootstrapBorderBuilder ()
   {}
 
-  /**
-   * Set the border type. Default is no border.
-   *
-   * @param eType
-   *        Border type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapBorderBuilder type (@NonNull final EBootstrapBorderType eType)
   {
-    ValueEnforcer.notNull (eType, "Type");
-    m_eType = eType;
+    super.type (eType);
     return this;
   }
 
-  /**
-   * Set the border color. Default is <code>1px solid #e9ecef !important</code>
-   *
-   * @param eColor
-   *        Color to use. May be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapBorderBuilder color (@Nullable final EBootstrapBorderColorType eColor)
   {
-    m_eColor = eColor;
+    super.color (eColor);
     return this;
   }
 
-  /**
-   * Set the border radius. Default is no radius.
-   *
-   * @param eRadius
-   *        Border type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapBorderBuilder radius (@NonNull final EBootstrapBorderRadiusType eRadius)
   {
-    ValueEnforcer.notNull (eRadius, "Radius");
-    m_eRadius = eRadius;
+    super.radius (eRadius);
     return this;
-  }
-
-  public void applyTo (@NonNull final IHCHasCSSClasses <?> aObj)
-  {
-    aObj.addClasses (m_eType, m_eColor, m_eRadius);
   }
 }

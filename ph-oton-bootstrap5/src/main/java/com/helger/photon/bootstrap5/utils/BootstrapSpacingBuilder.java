@@ -16,128 +16,84 @@
  */
 package com.helger.photon.bootstrap5.utils;
 
-import java.io.Serializable;
-
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
-import com.helger.base.enforce.ValueEnforcer;
-import com.helger.html.css.ICSSClassProvider;
 import com.helger.photon.bootstrap5.grid.EBootstrapBreakpoint;
 
 /**
  * Utility class to build a generic spacing.
  *
  * @author Philip Helger
+ * @deprecated Use {@link BootstrapSpacingSpec} instead
  */
-public class BootstrapSpacingBuilder implements ICSSClassProvider, Serializable
+@NotThreadSafe
+@Deprecated (forRemoval = true, since = "1.1.0")
+public class BootstrapSpacingBuilder extends BootstrapSpacingSpec
 {
-  private EBootstrapSpacingPropertyType m_eProperty = EBootstrapSpacingPropertyType.MARGIN;
-  private EBootstrapSpacingSideType m_eSide = EBootstrapSpacingSideType.ALL;
-  private EBootstrapBreakpoint m_eGrid = EBootstrapBreakpoint.XS;
-  private int m_nSize = -1;
-
   public BootstrapSpacingBuilder ()
   {}
 
-  /**
-   * Set the property type. Default is "margin".
-   *
-   * @param eProperty
-   *        Property type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapSpacingBuilder property (@NonNull final EBootstrapSpacingPropertyType eProperty)
   {
-    ValueEnforcer.notNull (eProperty, "Property");
-    m_eProperty = eProperty;
+    super.property (eProperty);
     return this;
   }
 
-  /**
-   * Set the edge type. Default is "all".
-   *
-   * @param eSide
-   *        Edge type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapSpacingBuilder side (@NonNull final EBootstrapSpacingSideType eSide)
   {
-    ValueEnforcer.notNull (eSide, "Side");
-    m_eSide = eSide;
+    super.side (eSide);
     return this;
   }
 
-  /**
-   * Set the grid type. Default is "xs" which means valid for all.
-   *
-   * @param eGrid
-   *        Grid type. May not be <code>null</code>.
-   * @return this for chaining
-   */
+  @Override
   @NonNull
   public BootstrapSpacingBuilder grid (@NonNull final EBootstrapBreakpoint eGrid)
   {
-    ValueEnforcer.notNull (eGrid, "Grid");
-    m_eGrid = eGrid;
+    super.grid (eGrid);
     return this;
   }
 
-  /**
-   * Number of grid elements to "margin" and "padding" (0 = x*0, 1 = x*.25, 2 = x*.5, 3 = x*1, 4 =
-   * x*1.5, 5 = x*3)
-   *
-   * @param nSize
-   *        Size from 0 to 5 ("-1" for "auto" is not allowed here)
-   * @return this for chaining
-   * @see #sizeAuto() for automatic
-   */
+  @Override
   @NonNull
   public BootstrapSpacingBuilder size (final int nSize)
   {
-    ValueEnforcer.isBetweenInclusive (nSize, "Size", 0, 5);
-    m_nSize = nSize;
+    super.size (nSize);
+    return this;
+  }
+
+  @Override
+  @NonNull
+  public BootstrapSpacingBuilder sizeAuto ()
+  {
+    super.sizeAuto ();
     return this;
   }
 
   /**
-   * Think of it as a shortcut for <code>size (-1)</code> even though this wont work
-   *
-   * @return this for chaining
-   * @see #size(int)
+   * @return A new spacing builder for margins.
+   * @deprecated Use {@link BootstrapSpacingSpec#createMargin()} instead
    */
   @NonNull
-  public BootstrapSpacingBuilder sizeAuto ()
-  {
-    m_nSize = -1;
-    return this;
-  }
-
-  @NonNull
-  public String getCSSClass ()
-  {
-    String ret = m_eProperty.getCSSClassNamePart () +
-                 m_eSide.getCSSClassNamePart () +
-                 m_eGrid.getCSSClassNamePart () +
-                 '-';
-    if (m_nSize == -1)
-      ret += "auto";
-    else
-      ret += m_nSize;
-    return ret;
-  }
-
-  @NonNull
   @ReturnsMutableCopy
+  @Deprecated (forRemoval = true, since = "1.1.0")
   public static BootstrapSpacingBuilder createMarginBuilder ()
   {
     return new BootstrapSpacingBuilder ().property (EBootstrapSpacingPropertyType.MARGIN);
   }
 
+  /**
+   * @return A new spacing builder for paddings.
+   * @deprecated Use {@link BootstrapSpacingSpec#createPadding()} instead
+   */
   @NonNull
   @ReturnsMutableCopy
+  @Deprecated (forRemoval = true, since = "1.1.0")
   public static BootstrapSpacingBuilder createPaddingBuilder ()
   {
     return new BootstrapSpacingBuilder ().property (EBootstrapSpacingPropertyType.PADDING);

@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.demo.pub.page.icon;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.icon.materialdesign.EMaterialDesignIcon;
 import com.helger.photon.uicore.page.WebPageExecutionContext;
@@ -28,6 +29,7 @@ import com.helger.photon.uicore.page.WebPageExecutionContext;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class PagePublicIconMaterialDesign extends AbstractPagePublicIcon
 {
   public PagePublicIconMaterialDesign (@NonNull @Nonempty final String sID)

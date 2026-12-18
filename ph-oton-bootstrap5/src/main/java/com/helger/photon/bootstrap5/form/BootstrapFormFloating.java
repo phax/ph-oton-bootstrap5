@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.form;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.hc.html.forms.IHCControl;
 import com.helger.html.hc.html.forms.IHCInput;
@@ -33,6 +34,7 @@ import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapFormFloating extends AbstractBootstrapDiv <BootstrapFormFloating>
 {
   public BootstrapFormFloating (@NonNull final IHCControl <?> aCtrl, @Nullable final String sLabel)

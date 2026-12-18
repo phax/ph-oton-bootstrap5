@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.form;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.forms.AbstractHCCheckBox;
 import com.helger.html.hc.html.forms.AbstractHCRadioButton;
 import com.helger.html.hc.html.grouping.AbstractHCDiv;
@@ -29,6 +30,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapFormCheck extends AbstractHCDiv <BootstrapFormCheck>
 {
   private void _init ()

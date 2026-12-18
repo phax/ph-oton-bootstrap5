@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.uictrls.datatables;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.uictrls.datatables.DataTablesDom;
 
@@ -25,6 +26,7 @@ import com.helger.photon.uictrls.datatables.DataTablesDom;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapDataTablesScrollerDom extends DataTablesDom
 {
   public BootstrapDataTablesScrollerDom ()

@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.utils;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.html.IHCElement;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 
@@ -27,6 +28,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
  * @author Philip Helger
  * @since 8.2.1
  */
+@Immutable
 public final class BootstrapCollapseHelper
 {
   private BootstrapCollapseHelper ()

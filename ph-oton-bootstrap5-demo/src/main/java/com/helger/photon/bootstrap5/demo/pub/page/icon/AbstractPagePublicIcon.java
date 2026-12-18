@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.demo.pub.page.icon;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.css.DefaultCSSClassProvider;
 import com.helger.html.css.ICSSClassProvider;
 import com.helger.photon.bootstrap5.demo.app.ui.AbstractAppWebPage;
@@ -29,6 +30,7 @@ import com.helger.photon.uicore.page.WebPageExecutionContext;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractPagePublicIcon extends AbstractAppWebPage
 {
   protected static final ICSSClassProvider CSS_CLASS_ICON_CONTAINER = DefaultCSSClassProvider.create ("icon-container");

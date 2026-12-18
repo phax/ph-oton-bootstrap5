@@ -20,6 +20,7 @@ import java.util.Iterator;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -33,6 +34,7 @@ import com.helger.html.jscode.JSAssocArray;
 import com.helger.html.jscode.JSParam;
 import com.helger.html.jscode.html.JSHtml;
 
+@Immutable
 public final class Bootstrap5DateTimePickerSpecialNodeListModifier implements IHCSpecialNodeListModifier
 {
   @NonNull

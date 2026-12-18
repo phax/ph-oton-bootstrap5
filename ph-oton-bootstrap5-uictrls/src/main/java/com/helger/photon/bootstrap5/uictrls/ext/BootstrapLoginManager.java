@@ -19,12 +19,14 @@ package com.helger.photon.bootstrap5.uictrls.ext;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.impl.HCTextNode;
 import com.helger.photon.app.html.IHTMLProvider;
 import com.helger.photon.core.login.AbstractLoginManager;
 import com.helger.security.authentication.credentials.ICredentialValidationResult;
 
+@NotThreadSafe
 public class BootstrapLoginManager extends AbstractLoginManager
 {
   private final IHCNode m_aPageTitle;

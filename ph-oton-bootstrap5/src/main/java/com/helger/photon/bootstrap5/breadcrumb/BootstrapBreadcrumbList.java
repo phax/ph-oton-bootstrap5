@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.breadcrumb;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
@@ -33,6 +34,7 @@ import com.helger.url.ISimpleURL;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapBreadcrumbList extends AbstractHCOLBase <BootstrapBreadcrumbList, BootstrapBreadcrumbItem>
 {
   public BootstrapBreadcrumbList ()

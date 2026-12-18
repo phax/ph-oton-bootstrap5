@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.html.EHTMLRole;
@@ -60,6 +61,7 @@ import com.helger.url.SimpleURL;
  * @author Philip Helger
  * @since 1.0.6
  */
+@NotThreadSafe
 public class BootstrapMarkdownEditor extends AbstractBootstrapDiv <BootstrapMarkdownEditor>
 {
   @Translatable

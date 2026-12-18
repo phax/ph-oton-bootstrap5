@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.ThreadHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.photon.core.job.longrun.AbstractScopeAwareLongRunningJob;
@@ -45,6 +46,7 @@ import com.helger.text.util.TextHelper;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 @DisallowConcurrentExecution
 public final class DemoLongRunningJob extends AbstractScopeAwareLongRunningJob
 {

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Translatable;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.photon.bootstrap5.pages.AbstractBootstrapWebPage;
@@ -40,6 +41,7 @@ import com.helger.text.util.TextHelper;
  * @param <WPECTYPE>
  *        Web Page Execution Context type
  */
+@NotThreadSafe
 public class BasePageSettingsLogLevel <WPECTYPE extends IWebPageExecutionContext> extends
                                       AbstractBootstrapWebPage <WPECTYPE>
 {

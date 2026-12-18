@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.uictrls.datatables;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.uictrls.datatables.DataTablesLayout;
 
 /**
@@ -23,6 +24,7 @@ import com.helger.photon.uictrls.datatables.DataTablesLayout;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapDataTablesLayout extends DataTablesLayout
 {
   public BootstrapDataTablesLayout ()

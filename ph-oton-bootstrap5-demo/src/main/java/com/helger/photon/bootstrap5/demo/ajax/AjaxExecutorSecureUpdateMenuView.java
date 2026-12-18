@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.demo.ajax;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.photon.ajax.executor.IAjaxExecutor;
 import com.helger.photon.app.PhotonUnifiedResponse;
@@ -30,6 +31,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class AjaxExecutorSecureUpdateMenuView implements IAjaxExecutor
 {
   public void handleRequest (@NonNull final IRequestWebScopeWithoutResponse aRequestScope,

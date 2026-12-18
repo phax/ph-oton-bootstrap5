@@ -18,12 +18,14 @@ package com.helger.photon.bootstrap5.uictrls.ext;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.IHCElement;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.photon.bootstrap5.tooltip.BootstrapTooltip;
 import com.helger.photon.icon.fontawesome6.EFontAwesome6Icon;
 
+@Immutable
 public class BootstrapSimpleTooltip
 {
   private BootstrapSimpleTooltip ()

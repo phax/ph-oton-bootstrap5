@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.uictrls.select2;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.jscode.JSAssocArray;
 import com.helger.html.request.IHCRequestField;
@@ -31,6 +32,7 @@ import com.helger.photon.uictrls.select2.HCSelect2;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapSelect2 extends HCSelect2
 {
   public BootstrapSelect2 (@NonNull final IHCRequestField aRF)

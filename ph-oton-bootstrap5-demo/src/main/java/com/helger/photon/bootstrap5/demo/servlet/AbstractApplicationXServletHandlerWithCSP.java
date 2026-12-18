@@ -18,6 +18,7 @@ package com.helger.photon.bootstrap5.demo.servlet;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.http.CHttpHeader;
 import com.helger.http.csp.CSPDirective;
 import com.helger.http.csp.CSPPolicy;
@@ -33,6 +34,7 @@ import com.helger.web.scope.IRequestWebScopeWithoutResponse;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractApplicationXServletHandlerWithCSP extends AbstractApplicationXServletHandler
 {
   private final ECSPMode m_eCSPMode;

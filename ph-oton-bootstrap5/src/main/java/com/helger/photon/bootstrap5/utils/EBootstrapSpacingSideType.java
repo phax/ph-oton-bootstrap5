@@ -19,10 +19,10 @@ package com.helger.photon.bootstrap5.utils;
 import org.jspecify.annotations.NonNull;
 
 /**
- * Spacing side. See https://getbootstrap.com/docs/4.1/utilities/spacing/
+ * Spacing side. See https://getbootstrap.com/docs/5.3/utilities/spacing/
  *
  * @author Philip Helger
- * @see BootstrapSpacingBuilder
+ * @see BootstrapSpacingSpec
  */
 public enum EBootstrapSpacingSideType
 {
@@ -30,12 +30,34 @@ public enum EBootstrapSpacingSideType
   ALL (""),
   /** Top only */
   TOP ("t"),
-  /** Right only */
-  RIGHT ("r"),
+  /**
+   * Right only
+   *
+   * @deprecated Bootstrap 5 has no "right" spacing classes. Use {@link #END} instead.
+   */
+  @Deprecated (forRemoval = true, since = "1.1.0")
+  RIGHT ("e"),
   /** bottom only */
   BOTTOM ("b"),
-  /** left only */
-  LEFT ("l"),
+  /**
+   * left only
+   *
+   * @deprecated Bootstrap 5 has no "left" spacing classes. Use {@link #START} instead.
+   */
+  @Deprecated (forRemoval = true, since = "1.1.0")
+  LEFT ("s"),
+  /**
+   * Start only (left in left-to-right layouts)
+   *
+   * @since 1.1.0
+   */
+  START ("s"),
+  /**
+   * End only (right in left-to-right layouts)
+   *
+   * @since 1.1.0
+   */
+  END ("e"),
   /** left and right */
   X ("x"),
   /** top and bottom */

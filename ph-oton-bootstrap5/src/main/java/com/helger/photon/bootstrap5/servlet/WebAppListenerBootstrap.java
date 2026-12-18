@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.servlet;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.core.servlet.WebAppListener;
 
 /**
@@ -23,6 +24,7 @@ import com.helger.photon.core.servlet.WebAppListener;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class WebAppListenerBootstrap extends WebAppListener
 {
   // Nothing so far

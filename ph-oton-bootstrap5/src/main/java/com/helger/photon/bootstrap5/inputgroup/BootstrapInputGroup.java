@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.inputgroup;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -41,6 +42,7 @@ import com.helger.photon.bootstrap5.dropdown.BootstrapDropdownMenu;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapInputGroup extends AbstractHCDiv <BootstrapInputGroup>
 {
   private EBootstrapInputGroupSize m_eSize;

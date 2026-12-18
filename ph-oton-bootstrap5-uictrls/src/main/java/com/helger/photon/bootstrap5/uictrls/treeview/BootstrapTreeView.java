@@ -21,6 +21,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.CollectionHelper;
@@ -57,6 +58,7 @@ import com.helger.tree.util.TreeVisitor;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapTreeView extends AbstractHCDiv <BootstrapTreeView>
 {
   private final DefaultTree <BootstrapTreeViewItem> m_aTree;

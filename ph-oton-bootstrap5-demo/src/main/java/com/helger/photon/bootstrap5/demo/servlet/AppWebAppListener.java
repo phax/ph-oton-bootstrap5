@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.demo.servlet;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.bridge.SLF4JBridgeHandler;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.config.HCSettings;
 import com.helger.html.jquery.JQueryAjaxBuilder;
 import com.helger.html.jscode.JSAssocArray;
@@ -61,6 +62,7 @@ import jakarta.servlet.ServletContext;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class AppWebAppListener extends WebAppListenerBootstrap
 {
   @Override

@@ -16,11 +16,14 @@
  */
 package com.helger.photon.bootstrap5.alert;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Bootstrap5 question box
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapQuestionBox extends AbstractBootstrapAlert <BootstrapQuestionBox>
 {
   public BootstrapQuestionBox ()

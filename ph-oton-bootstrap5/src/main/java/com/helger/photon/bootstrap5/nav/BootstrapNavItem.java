@@ -19,6 +19,7 @@ package com.helger.photon.bootstrap5.nav;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.EHTMLRole;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
@@ -29,6 +30,7 @@ import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.dropdown.BootstrapDropdownMenu;
 import com.helger.url.ISimpleURL;
 
+@NotThreadSafe
 public class BootstrapNavItem extends AbstractHCLI <BootstrapNavItem>
 {
   public static final boolean DEFAULT_ACTIVE = false;

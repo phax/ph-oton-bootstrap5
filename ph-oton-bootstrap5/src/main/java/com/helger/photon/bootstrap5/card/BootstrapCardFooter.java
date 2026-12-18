@@ -16,6 +16,7 @@
  */
 package com.helger.photon.bootstrap5.card;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
 
@@ -24,6 +25,7 @@ import com.helger.photon.bootstrap5.base.AbstractBootstrapDiv;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapCardFooter extends AbstractBootstrapDiv <BootstrapCardFooter>
 {
   public BootstrapCardFooter ()

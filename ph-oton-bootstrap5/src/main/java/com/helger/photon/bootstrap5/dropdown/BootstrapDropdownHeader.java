@@ -18,12 +18,14 @@ package com.helger.photon.bootstrap5.dropdown;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.IHCConversionSettingsToNode;
 import com.helger.html.hc.IHCHasChildrenMutable;
 import com.helger.html.hc.IHCNode;
 import com.helger.html.hc.html.sections.AbstractHCH6;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
 
+@NotThreadSafe
 public class BootstrapDropdownHeader extends AbstractHCH6 <BootstrapDropdownHeader>
 {
   public BootstrapDropdownHeader ()

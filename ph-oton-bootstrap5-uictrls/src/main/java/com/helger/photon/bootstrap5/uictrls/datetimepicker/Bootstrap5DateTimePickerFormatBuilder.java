@@ -25,6 +25,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -37,6 +38,7 @@ import com.helger.datetime.format.PDTFromString;
 import com.helger.photon.uicore.datetime.IDateFormatBuilder;
 import com.helger.text.compare.ComparatorHelper;
 
+@NotThreadSafe
 public class Bootstrap5DateTimePickerFormatBuilder implements IDateFormatBuilder
 {
   // List of Character or ETempusDominusFormatToken

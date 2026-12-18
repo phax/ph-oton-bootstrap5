@@ -18,8 +18,10 @@ package com.helger.photon.bootstrap5.table;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.html.tabular.IHCCol;
 
+@NotThreadSafe
 public class BootstrapTable extends AbstractBootstrapTable <BootstrapTable>
 {
   public BootstrapTable ()

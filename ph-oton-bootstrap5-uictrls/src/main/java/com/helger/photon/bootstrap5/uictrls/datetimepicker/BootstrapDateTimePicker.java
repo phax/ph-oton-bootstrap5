@@ -26,6 +26,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
@@ -66,6 +67,7 @@ import com.helger.photon.icon.fontawesome6.EFontAwesome6IconStyle;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BootstrapDateTimePicker extends BootstrapInputGroup
 {
   public static final ICSSClassProvider CSS_CLASS_DATE = DefaultCSSClassProvider.create ("date");

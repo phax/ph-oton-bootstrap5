@@ -20,6 +20,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.html.hc.impl.HCNodeList;
 import com.helger.html.jscode.JSAssocArray;
 import com.helger.photon.bootstrap5.CBootstrapCSS;
@@ -33,6 +34,7 @@ import com.helger.photon.uictrls.chart.v4.ChartLine;
 import com.helger.photon.uictrls.chart.v4.ChartPie;
 import com.helger.photon.uictrls.chart.v4.HCChartV4;
 
+@NotThreadSafe
 public class PagePublicChartsV4 extends AbstractAppWebPage
 {
   public PagePublicChartsV4 (final String sID)
