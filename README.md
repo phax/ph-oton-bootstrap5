@@ -100,7 +100,7 @@ Licensed under the Apache License, Version 2.0.
 
 v1.1.0 - 2026-12-18
 * Requires at least ph-commons 12.9.2
-* Requires ph-oton 10.10.1
+* Requires ph-oton 10.11.0
 * Added the new class `BootstrapMarkdownEditor`, a text area with "Write" and "Preview" tabs.
   The preview is rendered on the server via a POST to a configurable URL, without storing the text
 * `BasePageSettingsSystemMessage` now uses `BootstrapMarkdownEditor`, so the edited system message can be previewed with the selected type and the configured formatter before saving
